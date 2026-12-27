@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Тема: по системной настройке, кнопка ◐ запоминает выбор (общий ключ для всего сайта). */
+(function () {
+  var d = document.documentElement, K = 'english-course:theme', mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null, mem = null;
+  function saved() { if (mem) return mem; try { return localStorage.getItem(K); } catch (e) { return null; } }
+  function apply() { var t = saved(); d.classList.toggle('dark', t ? t === 'dark' : !!(mq && mq.matches)); }
+  apply();
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply); }
+  window.englishTheme = { toggle: function () { mem = d.classList.contains('dark') ? 'light' : 'dark'; try { localStorage.setItem(K, mem); } catch (e) {} apply(); } };
+})();
+</script>
+<title>Разбор ошибок: урок 01</title>
+<style>
+  :root { --fg:#1d1d1f; --bg:#fff; --muted:#6b6b70; --line:#dedee3; --card:#fafafa; --accent:#b3261e;
+          --g-bg:#e4f5e8; --g-bd:#2e9e50; --y-bg:#fff6d6; --y-bd:#d9a400; --r-bg:#fde7e5; --r-bd:#d33a2f; --i-bg:#f0f0f3; --i-bd:#9a9aa3; }
+  html { color-scheme: light; }
+  html.dark { color-scheme: dark; --fg:#e6e6ea; --bg:#121214; --muted:#a0a0a8; --line:#34343b; --card:#1b1b1f; --accent:#ee6b62;
+          --g-bg:#16301e; --g-bd:#3fae63; --y-bg:#363012; --y-bd:#d9b11e; --r-bg:#3a1c1a; --r-bd:#e5584d; --i-bg:#222226; --i-bd:#6c6c75; }
+  body { margin:0; font:17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color:var(--fg); background:var(--bg); }
+  #bar { position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center; padding:8px 14px; background:var(--bg); border-bottom:1px solid var(--line); font-size:15px; }
+  #bar a { color:inherit; }
+  #themeBtn { font:inherit; font-size:15px; line-height:1; padding:4px 9px; margin-left:10px; background:transparent; color:var(--fg); border:1px solid var(--line); border-radius:8px; cursor:pointer; }
+  main { max-width:760px; margin:0 auto; padding:12px 14px 60px; }
+  h1 { font-size:1.4em; margin:10px 0 4px; }
+  h2 { font-size:1.12em; margin:26px 0 8px; display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+  .score { font-size:.85em; font-weight:400; color:var(--muted); white-space:nowrap; }
+  .muted { color:var(--muted); font-size:.92em; }
+  .sum { border:1px solid var(--line); background:var(--card); border-radius:12px; padding:12px 14px; margin:12px 0; }
+  .big { font-size:1.7em; font-weight:700; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .chip { padding:2px 10px; border-radius:999px; border:1px solid; font-size:.9em; }
+  .chip.g { background:var(--g-bg); border-color:var(--g-bd); } .chip.y { background:var(--y-bg); border-color:var(--y-bd); } .chip.r { background:var(--r-bg); border-color:var(--r-bd); }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0; }
+  .filters button { font:inherit; font-size:15px; padding:5px 12px; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--fg); cursor:pointer; }
+  .filters button.on { background:var(--fg); color:var(--bg); }
+  .row { display:flex; gap:10px; border-left:6px solid; border-radius:8px; padding:8px 10px; margin:7px 0; }
+  .row.g { background:var(--g-bg); border-color:var(--g-bd); } .row.y { background:var(--y-bg); border-color:var(--y-bd); }
+  .row.r { background:var(--r-bg); border-color:var(--r-bd); } .row.i { background:var(--i-bg); border-color:var(--i-bd); }
+  .n { flex:none; width:2.6em; font-weight:700; color:var(--muted); font-size:.9em; padding-top:2px; }
+  .body { flex:1; min-width:0; overflow-wrap:anywhere; }
+  .q { color:var(--muted); font-size:.92em; }
+  .a, .fix { margin-top:2px; }
+  .lbl { font-size:.8em; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); margin-right:4px; }
+  .mark { font-weight:700; margin-right:4px; }
+  .g .mark { color:var(--g-bd); } .y .mark { color:var(--y-bd); } .r .mark { color:var(--r-bd); }
+  .fix b { font-weight:600; }
+  .note { margin-top:3px; font-size:.9em; color:var(--muted); }
+  .none { font-style:italic; color:var(--muted); }
+  body.f-err .row.g, body.f-err .row.i { display:none; }
+  body.f-red .row.g, body.f-red .row.y, body.f-red .row.i { display:none; }
+  .foot { margin-top:30px; font-size:.85em; color:var(--muted); }
+</style>
+</head>
+<body>
+<div id="bar"><span><a href="../../">← все уроки</a></span><span><a href="../../lessons/01/">страница урока</a><button id="themeBtn" type="button" onclick="englishTheme.toggle()" aria-label="Светлая или тёмная тема">◐</button></span></div>
+<main>
+  <h1>Разбор ошибок: урок 01</h1>
+  <div class="muted">Алфавит, знакомство, I am / you are. Пройден 28.12.2026, 00:48, время на странице: 23 мин 8 с.</div>
+  <div class="sum">
+    <div class="big">Верно 60 из 63 — 95 %</div>
+    <div class="chips"><span class="chip g">✓ верно: 54</span><span class="chip y">≈ почти верно: 6</span><span class="chip r">✗ неверно: 3</span></div>
+    <div class="muted" style="margin-top:8px">Итог — по разбору урока: мелочи вне предмета задания (опечатка в слове, которое не проверялось, заглавная буква, пунктуация, вид апострофа) процент не снижают, поэтому такие пункты жёлтые и засчитаны. Красные — ошибки.</div>
+    <div class="filters" role="group" aria-label="Фильтр"><button type="button" class="on" data-f="">Все пункты</button><button type="button" data-f="f-err">Только ошибки и неточности</button><button type="button" data-f="f-red">Только неверные</button></div>
+  </div>
+<section class="task"><h2><span>Задание 1. Какая это буква</span><span class="score">верно 8 из 8</span></h2><div class="row g" data-s="g"><div class="n">1.1</div><div class="body"><div class="q">эйч</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>H</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.2</div><div class="body"><div class="q">джей</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>J</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.3</div><div class="body"><div class="q">ай</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>I</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.4</div><div class="body"><div class="q">и</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>E</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.5</div><div class="body"><div class="q">уай</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Y</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.6</div><div class="body"><div class="q">джи</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>G</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.7</div><div class="body"><div class="q">эй</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>A</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.8</div><div class="body"><div class="q">дабл-ю</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>W</div></div></div></section>
+<section class="task"><h2><span>Задание 2. Слово по буквам</span><span class="score">верно 8 из 8</span></h2><div class="row g" data-s="g"><div class="n">2.1</div><div class="body"><div class="q">эйч, и, дабл эл, оу</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Hello</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.2</div><div class="body"><div class="q">эн, эй, эм, и</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>name</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.3</div><div class="body"><div class="q">джи, оу, оу, ди</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>good</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.4</div><div class="body"><div class="q">уай, и, эс</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>yes</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.5</div><div class="body"><div class="q">эф, ай, эн, и</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>fine</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.6</div><div class="body"><div class="q">ти, эйч, эй, эн, кей, эс</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>thanks</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.7</div><div class="body"><div class="q">дабл-ю, эйч, эй, ти</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>what</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.8</div><div class="body"><div class="q">би, уай, и</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>bye</div></div></div></section>
+<section class="task"><h2><span>Задание 3. Продиктуйте по буквам</span><span class="score">верно 4 из 4</span></h2><div class="row g" data-s="g"><div class="n">3.1</div><div class="body"><div class="q">IVAN</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>ай ви эй эн</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.2</div><div class="body"><div class="q">JANE</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>джей эй эн и</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.3</div><div class="body"><div class="q">EGG</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>и джи джи</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.4</div><div class="body"><div class="q">YOU</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>уай оу ю</div></div></div></section>
+<section class="task"><h2><span>Задание 4. Выберите ответ</span><span class="score">верно 8 из 8</span></h2><div class="row g" data-s="g"><div class="n">4.1</div><div class="body"><div class="q">How are you?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>I'm fine, thanks.</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.2</div><div class="body"><div class="q">What's your name?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>My name is Lisa.</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.3</div><div class="body"><div class="q">Nice to meet you.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Nice to meet you too.</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.4</div><div class="body"><div class="q">Where are you from?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>I'm from Spain.</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.5</div><div class="body"><div class="q">Thank you!</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>You're welcome.</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.6</div><div class="body"><div class="q">How do you spell your name?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>L, I, S, A.</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.7</div><div class="body"><div class="q">Вы приходите в гости в 19:00 и здороваетесь:</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Good evening!</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.8</div><div class="body"><div class="q">Поздно вечером вы уходите домой и прощаетесь:</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Good night!</div></div></div></section>
+<section class="task"><h2><span>Задание 5. Перевод на английский</span><span class="score">верно 7 из 7</span></h2><div class="row g" data-s="g"><div class="n">5.1</div><div class="body"><div class="q">Привет! Меня зовут Лиза.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Hello! My name is Lisa.</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.2</div><div class="body"><div class="q">Как вас зовут?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>What is your name?</div></div></div>
+<div class="row y" data-s="y"><div class="n">5.3</div><div class="body"><div class="q">Приятно познакомиться, Том.</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>Nice to meet you.</div><div class="fix"><span class="lbl">Верно</span><b>Nice to meet you, Tom.</b></div><div class="note">фраза верна; обращение (Tom) тоже нужно перевести</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.4</div><div class="body"><div class="q">Как дела, Анна?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>How are you, Anna?</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.5</div><div class="body"><div class="q">Нормально, спасибо.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>I am fine, thank you.</div></div></div>
+<div class="row y" data-s="y"><div class="n">5.6</div><div class="body"><div class="q">Я из Москвы.</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>I am from Moscou.</div><div class="fix"><span class="lbl">Верно</span><b>I'm from Moscow.</b></div><div class="note">I am from… верно; Москва по-английски Moscow (Moscou — по-французски, по-испански Moscú)</div></div></div>
+<div class="row y" data-s="y"><div class="n">5.7</div><div class="body"><div class="q">До завтра, Лиза!</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>See you tomorrow.</div><div class="fix"><span class="lbl">Верно</span><b>See you tomorrow, Lisa!</b></div><div class="note">фраза верна; обращение (Lisa) тоже нужно перевести</div></div></div></section>
+<section class="task"><h2><span>Задание 6. Перевод на русский</span><span class="score">верно 4 из 4</span></h2><div class="row g" data-s="g"><div class="n">6.1</div><div class="body"><div class="q">Excuse me, what's your name?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Извини, как твое имя?</div></div></div>
+<div class="row g" data-s="g"><div class="n">6.2</div><div class="body"><div class="q">Nice to meet you too.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Мне тоже приятно познакомиться.</div></div></div>
+<div class="row y" data-s="y"><div class="n">6.3</div><div class="body"><div class="q">Not bad, thanks. And you?</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>неплохо, спасибо, а ты?</div><div class="fix"><span class="lbl">Верно</span><b>Неплохо, спасибо. А ты (у тебя)?</b></div><div class="note">верно; предложение начинается с заглавной буквы</div></div></div>
+<div class="row y" data-s="y"><div class="n">6.4</div><div class="body"><div class="q">Sorry, how do you spell your name?</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>извини, как пишется твое имя?</div><div class="fix"><span class="lbl">Верно</span><b>Извини, как пишется твоё имя?</b></div><div class="note">верно; предложение начинается с заглавной буквы</div></div></div></section>
+<section class="task"><h2><span>Задание 7. Местоимение</span><span class="score">верно 5 из 6</span></h2><div class="row r" data-s="r"><div class="n">7.1</div><div class="body"><div class="q">Tom (Том)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>Hi</div><div class="fix"><span class="lbl">Верно</span><b>he</b></div><div class="note">he [hiː] «хи» — он; hi [haɪ] «хай» — привет</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.2</div><div class="body"><div class="q">Anna and Tom (Анна и Том)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>they</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.3</div><div class="body"><div class="q">the phone (телефон)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>it</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.4</div><div class="body"><div class="q">Lisa and I (Лиза и я)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>we</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.5</div><div class="body"><div class="q">London (Лондон)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>it</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.6</div><div class="body"><div class="q">my friends (мои друзья)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>they</div></div></div></section>
+<section class="task"><h2><span>Задание 8. am, is или are</span><span class="score">верно 10 из 10</span></h2><div class="row g" data-s="g"><div class="n">8.1</div><div class="body"><div class="q">I ___ at work.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>am</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.2</div><div class="body"><div class="q">She ___ from Spain.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>is</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.3</div><div class="body"><div class="q">We ___ at home.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>are</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.4</div><div class="body"><div class="q">It ___ cold today.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>is</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.5</div><div class="body"><div class="q">They ___ my friends.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>are</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.6</div><div class="body"><div class="q">His name ___ Tom.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>is</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.7</div><div class="body"><div class="q">He ___ tired.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>is</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.8</div><div class="body"><div class="q">Tom and Anna ___ here.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>are</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.9</div><div class="body"><div class="q">I ___ hungry.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>am</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.10</div><div class="body"><div class="q">You ___ very busy today.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>are</div></div></div></section>
+<section class="task"><h2><span>Задание 9. Перевод на английский</span><span class="score">верно 5 из 7</span></h2><div class="row g" data-s="g"><div class="n">9.1</div><div class="body"><div class="q">Я дома.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>I am at home.</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.2</div><div class="body"><div class="q">Она устала.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>She is tired.</div></div></div>
+<div class="row r" data-s="r"><div class="n">9.3</div><div class="body"><div class="q">Мы из Лондона.</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>We are in London.</div><div class="fix"><span class="lbl">Верно</span><b>We are from London.</b></div><div class="note">из (откуда) — from; in — «в»: We are in London = Мы в Лондоне</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.4</div><div class="body"><div class="q">Они на работе.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>They are at work.</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.5</div><div class="body"><div class="q">Холодно.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>It is cold.</div></div></div>
+<div class="row r" data-s="r"><div class="n">9.6</div><div class="body"><div class="q">Он здесь.</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>Hi is here.</div><div class="fix"><span class="lbl">Верно</span><b>He is here.</b></div><div class="note">он — he [hiː]; hi [haɪ] — привет</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.7</div><div class="body"><div class="q">Меня зовут Лиза, и я из России.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>My name is Lisa, and I am from Russia.</div></div></div></section>
+<section class="task"><h2><span>Задание 10. О себе</span><span class="score">верно 1 из 1</span></h2><div class="row y" data-s="y"><div class="n">10.1</div><div class="body"><div class="q">О себе</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>Hello, my name is Kate, I'm 30 yers old. I'm from Russia, but I live in Spane now. I'm normal today.</div><div class="fix"><span class="lbl">Верно</span><b>Hello, my name is Kate. I'm 30 years old. I'm from Russia, but I live in Spain now. I'm OK today.</b></div><div class="note">засчитано: I'm и фразы знакомства на месте. «Нормально» — I'm OK / I'm fine (I'm normal — «я нормальный человек»); yers → years; Spane → Spain</div></div></div></section>
+<section class="task"><h2><span>Задание 11. Вопросы и заметки</span></h2><div class="row i" data-s="i"><div class="n">11.1</div><div class="body"><div class="q">Вопросы</div><div class="a"><span class="mark">•</span><span class="lbl">Ответ</span><span class="none">нет ответа</span></div></div></div></section>
+  <p class="foot">Ответы — ровно как присланы; «Верно» — правильный вариант для жёлтых и красных пунктов.</p>
+</main>
+<script>
+  Array.prototype.forEach.call(document.querySelectorAll('.filters button'), function (b) {
+    b.addEventListener('click', function () {
+      document.body.className = b.getAttribute('data-f');
+      Array.prototype.forEach.call(document.querySelectorAll('.filters button'), function (x) { x.classList.toggle('on', x === b); });
+    });
+  });
+</script>
+</body>
+</html>

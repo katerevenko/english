@@ -1,0 +1,13 @@
+{
+  "_meta": {"correct": 60, "total": 63},
+  "5.3": {"s": "y", "fix": "Nice to meet you, Tom.", "note": "фраза верна; обращение (Tom) тоже нужно перевести"},
+  "5.6": {"s": "y", "fix": "I'm from Moscow.", "note": "I am from… верно; Москва по-английски Moscow (Moscou — по-французски, по-испански Moscú)"},
+  "5.7": {"s": "y", "fix": "See you tomorrow, Lisa!", "note": "фраза верна; обращение (Lisa) тоже нужно перевести"},
+  "6.3": {"s": "y", "fix": "Неплохо, спасибо. А ты (у тебя)?", "note": "верно; предложение начинается с заглавной буквы"},
+  "6.4": {"s": "y", "fix": "Извини, как пишется твоё имя?", "note": "верно; предложение начинается с заглавной буквы"},
+  "7.1": {"s": "r", "fix": "he", "note": "he [hiː] «хи» — он; hi [haɪ] «хай» — привет"},
+  "9.3": {"s": "r", "fix": "We are from London.", "note": "из (откуда) — from; in — «в»: We are in London = Мы в Лондоне"},
+  "9.6": {"s": "r", "fix": "He is here.", "note": "он — he [hiː]; hi [haɪ] — привет"},
+  "10.1": {"s": "y", "fix": "Hello, my name is Kate. I'm 30 years old. I'm from Russia, but I live in Spain now. I'm OK today.", "note": "засчитано: I'm и фразы знакомства на месте. «Нормально» — I'm OK / I'm fine (I'm normal — «я нормальный человек»); yers → years; Spane → Spain"},
+  "11.1": {"s": "i"}
+}

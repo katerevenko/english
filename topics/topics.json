@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "_help": "Данные для topics/index.html. status: \"learned\" (зелёный), \"learning\" (жёлтый), нет поля — не начато. books: где тема объясняется (EG, G, AG, V — см. books ниже). log: результаты по урокам, «NN: верно/всего (что проверялось)». Правила статусов — в AGENTS.md, раздел «Карта тем».",
   "books": {
     "EG": "Raymond Murphy. Essential Grammar in Use (A1–A2). Cambridge University Press",
@@ -11,9 +11,9 @@
     {
       "level": "A1",
       "topics": [
-        { "title": "Алфавит, названия букв, spelling (произнести слово по буквам)", "books": [], "status": "learning" },
+        { "title": "Алфавит, названия букв, spelling (произнести слово по буквам)", "books": [], "status": "learning", "log": ["01: 20/20 (название буквы, слово по буквам, диктовка по буквам; ошибок нет)"] },
         { "title": "Чтение: основные правила (открытый и закрытый слог, sh, ch, th, ee, ea, oo)", "books": [] },
-        { "title": "Личные местоимения; to be: am / is / are", "books": ["EG"], "log": ["00: 2/2 (выбор: My sister is, Where are your parents from; по словам ученицы, многое угадано)"], "status": "learning" },
+        { "title": "Личные местоимения; to be: am / is / are", "books": ["EG"], "log": ["00: 2/2 (выбор: My sister is, Where are your parents from; по словам ученицы, многое угадано)", "01: 20/23 (местоимения 5/6: Tom → Hi вместо he; am/is/are 10/10; перевод 5/7: Hi is here → He, We are in London → from)"], "status": "learning" },
         { "title": "to be: отрицания, вопросы, краткие ответы (Yes, I am)", "books": ["EG"] },
         { "title": "Притяжательные my, your, his…; притяжательный падеж (Anna's)", "books": ["EG"] },
         { "title": "this / that / these / those", "books": ["EG"] },
@@ -44,7 +44,7 @@
         { "title": "Лексика: город и транспорт", "books": ["V"] },
         { "title": "Лексика: одежда и цвета", "books": ["V"] },
         { "title": "Лексика: страны, национальности, языки", "books": ["V"] },
-        { "title": "Функции: приветствие, знакомство, рассказ о себе", "books": ["V"], "status": "learning" },
+        { "title": "Функции: приветствие, знакомство, рассказ о себе", "books": ["V"], "status": "learning", "log": ["01: 20/20 (выбор ответа 8/8, перевод 11/11, о себе 1/1; отмечено: I'm normal → I'm OK, пропущены обращения Tom / Lisa, Moscou → Moscow, Spane → Spain)"] },
         { "title": "Функции: просьбы и предложения (Can I have…? Would you like…?)", "books": ["V"] }
       ]
     },
