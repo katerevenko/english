@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 02. Правила чтения, числа 0–20, I'm not / isn't / aren't</title>
+<script>
+/* Тема: по системной настройке, кнопка ◐ запоминает выбор (общий ключ для всего сайта). */
+(function () {
+  var d = document.documentElement, K = 'english-course:theme', mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null, mem = null;
+  function saved() { if (mem) return mem; try { return localStorage.getItem(K); } catch (e) { return null; } }
+  function apply() { var t = saved(); d.classList.toggle('dark', t ? t === 'dark' : !!(mq && mq.matches)); }
+  apply();
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply); }
+  window.englishTheme = { toggle: function () { mem = d.classList.contains('dark') ? 'light' : 'dark'; try { localStorage.setItem(K, mem); } catch (e) {} apply(); } };
+})();
+</script>
+<style>
+  :root { --fg:#1d1d1f; --muted:#6b6b70; --bg:#fff; --soft:#f4f4f6; --line:#dedee3; --accent:#b3261e; --ok:#1b7f3b; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+  body { margin:0; font:17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 12px 16px 80px; }
+  h1 { font-size: 1.45em; line-height:1.25; margin: 8px 0 4px; }
+  h2 { font-size: 1.2em; margin: 32px 0 8px; padding-top: 8px; border-top: 2px solid var(--line); }
+  h3 { font-size: 1.05em; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .muted { color: var(--muted); font-size: .92em; }
+  .en { font-style: italic; }
+  .w { font-style: italic; text-decoration: underline dotted #999; text-underline-offset: 3px; cursor: pointer; }
+  .w:active { background: #ffe9a8; }
+  .box { background: var(--soft); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+  .nb { border-left: 4px solid var(--accent); }
+  .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0; }
+  table { border-collapse: collapse; font-size: .93em; min-width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; text-align: left; }
+  th { background: var(--soft); }
+  td.l { font-weight: 700; white-space: nowrap; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 3px 0; }
+  .plan li { margin: 2px 0; }
+  .bad { color: var(--accent); text-decoration: line-through; }
+  .good { color: var(--ok); font-weight: 700; }
+  .sample { background: #eef6ee; border-radius: 8px; padding: 6px 10px; margin: 6px 0; font-size: .95em; }
+  .block { scroll-margin-top: 44px; }
+  .block > h2 { border-top: 0; margin-top: 40px; padding: 8px 12px; border-radius: 10px; background: var(--soft); border-left: 5px solid var(--accent); }
+  .block > h2 small { display: block; font-size: .7em; font-weight: 400; color: var(--muted); }
+  .totop { display: block; text-align: right; font-size: .85em; margin-top: 4px; }
+  .task { background: #fafafa; border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px 14px; margin: 18px 0; }
+  .task h3 { margin-top: 12px; }
+  .item { display: block; margin: 10px 0; }
+  .item .q { display: block; margin-bottom: 3px; }
+  input[type=text], textarea, select { width: 100%; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid #c8c8ce; border-radius: 8px; background: #fff; color: var(--fg); }
+  textarea { min-height: 70px; resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid #8ab4f8; border-color: #8ab4f8; }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .row .q { flex: 0 0 auto; min-width: 7.5em; margin: 0; }
+  .row input, .row select { flex: 1 1 auto; }
+  #timer { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.95); border-bottom: 1px solid var(--line); padding: 6px 16px; font-size: .9em; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+  #timer b { color: var(--fg); font-variant-numeric: tabular-nums; }
+  button { font: inherit; font-size: 17px; padding: 12px 18px; border-radius: 10px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+  button.secondary { background: var(--soft); color: var(--fg); border: 1px solid var(--line); font-size: 15px; padding: 8px 12px; }
+  #themeBtn { font-size: 15px; line-height: 1; padding: 4px 9px; margin-left: 10px; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 8px; }
+  #copyOut { margin-top: 12px; min-height: 220px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; display: none; }
+  #copyMsg { margin-top: 8px; font-weight: 600; }
+  #copyMsg.ok { color: var(--ok); }
+  .saved { color: var(--ok); font-size: .85em; }
+  a { color: #1a56c4; }
+  .pct td.n, .pct th.n { text-align: right; white-space: nowrap; }
+  .lo { color: var(--accent); font-weight: 700; }
+  .hi { color: var(--ok); font-weight: 700; }
+  @media (max-width: 420px) { .row { display: block; } .row .q { margin-bottom: 3px; } }
+  /* ---------- тёмная тема ---------- */
+  html.dark { color-scheme: dark; --fg:#e6e6ea; --muted:#a0a0a8; --bg:#121214; --soft:#1f1f24; --line:#34343b; --accent:#ee6b62; --ok:#5cc878; }
+  html.dark .w { text-decoration-color: #777; }
+  html.dark .w:active { background: #5c4a12; }
+  html.dark .sample { background: #17311f; }
+  html.dark .task { background: #18181c; }
+  html.dark input[type=text], html.dark textarea, html.dark select { background: #1c1c21; border-color: #3d3d45; color: var(--fg); }
+  html.dark #timer { background: rgba(18,18,20,.95); }
+  html.dark button { background: #c8443c; }
+  html.dark button.secondary { background: var(--soft); color: var(--fg); }
+  html.dark #themeBtn { background: transparent; }
+  html.dark a { color: #8ab4f8; }
+</style>
+<body>
+<div id="timer"><span><a href="../../">← все уроки</a></span><span>⏱ <b id="timeVal">0:00</b><button id="themeBtn" type="button" onclick="englishTheme.toggle()" aria-label="Светлая или тёмная тема">◐</button></span></div>
+<main>
+<h1 id="top">Урок 02. Правила чтения, числа 0–20, I'm not / isn't / aren't</h1>
+<p class="muted">Источники: Murphy, <i>Essential Grammar in Use</i>, 4th ed., Unit 1 (am/is/are, отрицание); <i>English Vocabulary in Use Elementary</i>, 3rd ed., Unit «Numbers». Правила чтения даны своими словами: в учебниках серии отдельного Unit о них нет. Упражнения адаптированы.</p>
+
+<div class="box">
+  <b>План (~45 минут)</b>
+  <ol class="plan">
+    <li><a href="#b0">Разбор урока 01</a>: ~4 мин.</li>
+    <li><a href="#b1">Блок 1. Как читаются гласные; sh, ch, th, ee, ea, oo</a>, задания 1–3, ~13 мин.</li>
+    <li><a href="#b2">Блок 2. Числа 0–20, возраст, номер телефона</a>, задания 4–6, ~9 мин.</li>
+    <li><a href="#b3">Блок 3. I'm not, isn't, aren't: отрицание</a>, задания 7–10, ~10 мин.</li>
+    <li><a href="#b4">Блок 4. Повторение урока 01</a>, задания 11–15, ~9 мин.</li>
+    <li><a href="#send">Отправка ответов</a>.</li>
+  </ol>
+  <p class="muted">Урок 01 занял 23 минуты, поэтому в этом уроке заданий больше. У каждого задания есть <b>образец</b> (зелёная плашка). Ответы сохраняются сами. Не знаете ответа — оставьте поле пустым.</p>
+  <p class="muted" id="ttsNote">На подчёркнутое пунктиром английское слово можно нажать, и браузер его произнесёт. В этом уроке это особенно полезно: блок 1 — о том, как читаются буквы.</p>
+</div>
+
+<!-- ================= РАЗБОР УРОКА 01 ================= -->
+<section class="block" id="b0">
+<h2>Разбор урока 01 <small>итоги · без заданий</small></h2>
+<p>Отличный результат: <b>60 из 63 — 95 %</b>, за 23 минуты. Алфавит и фразы знакомства — без единой ошибки.</p>
+<div class="tablewrap">
+<table class="pct">
+  <tr><th>Задание</th><th class="n">Верно</th><th class="n">%</th></tr>
+  <tr><td>1. Какая это буква</td><td class="n">8 из 8</td><td class="n hi">100 %</td></tr>
+  <tr><td>2. Слово по буквам</td><td class="n">8 из 8</td><td class="n hi">100 %</td></tr>
+  <tr><td>3. Продиктуйте по буквам</td><td class="n">4 из 4</td><td class="n hi">100 %</td></tr>
+  <tr><td>4. Выберите ответ</td><td class="n">8 из 8</td><td class="n hi">100 %</td></tr>
+  <tr><td>5. Перевод на английский</td><td class="n">7 из 7</td><td class="n hi">100 %</td></tr>
+  <tr><td>6. Перевод на русский</td><td class="n">4 из 4</td><td class="n hi">100 %</td></tr>
+  <tr><td>7. Местоимение</td><td class="n">5 из 6</td><td class="n">83 %</td></tr>
+  <tr><td>8. am, is или are</td><td class="n">10 из 10</td><td class="n hi">100 %</td></tr>
+  <tr><td>9. Перевод на английский</td><td class="n">5 из 7</td><td class="n lo">71 %</td></tr>
+  <tr><td>10. О себе</td><td class="n">1 из 1</td><td class="n hi">100 %</td></tr>
+  <tr><th>Всего</th><th class="n">60 из 63</th><th class="n">95 %</th></tr>
+</table>
+</div>
+<p class="muted">По блокам: алфавит — 100 %, знакомство — 100 %, am / is / are и местоимения — 21 из 24 (88 %).</p>
+
+<h3>Ошибки</h3>
+<ul>
+  <li><b>he или hi.</b> Tom → <span class="bad">Hi</span> → <span class="good">he</span>; Он здесь → <span class="bad">Hi is here.</span> → <span class="good">He is here.</span> <span class="w">he</span> [hiː] «хи» — «он», <span class="w">hi</span> [haɪ] «хай» — «привет». Почему они читаются по-разному, объясняет блок 1.</li>
+  <li><b>из — from.</b> Мы из Лондона → <span class="bad">We are in London.</span> → <span class="good">We are from London.</span> <i>in</i> — «в»: <i>We are in London</i> — «Мы в Лондоне».</li>
+</ul>
+<h3>Засчитано, но стоит поправить</h3>
+<ul>
+  <li><span class="bad">I'm normal today.</span> → <span class="good">I'm OK today.</span> или <span class="good">I'm fine today.</span> «Нормально» на вопрос «как дела» — <i>I'm OK</i>, <i>Not bad</i>, <i>Fine</i>. А <i>I'm normal</i> значит «я нормальный, обычный человек».</li>
+  <li><span class="bad">yers</span> → <span class="good">years</span> (<i>I'm 30 years old</i>), <span class="bad">Spane</span> → <span class="good">Spain</span> (по-испански <i>España</i>), <span class="bad">Moscou</span> → <span class="good">Moscow</span> (по-испански <i>Moscú</i>).</li>
+  <li>Обращение тоже переводим: <i>Nice to meet you<b>, Tom</b>.</i> <i>See you tomorrow<b>, Lisa</b>!</i></li>
+  <li>Предложение начинается с заглавной буквы, и в русском тоже: «<b>Н</b>еплохо, спасибо».</li>
+  <li><i>EGG</i> — «и, джи, джи» верно. Так тоже говорят: «и, дабл джи» (<span class="w">double G</span>).</li>
+</ul>
+<p>Очень хорошо: в рассказе о себе вы сами написали <span class="w">I'm from Russia, but I live in Spain now.</span> Слова <i>but</i> («но») в уроке не было.</p>
+<p>Все вопросы урока 01 с вашими ответами: <a href="../../errors/01/">разбор ошибок урока 01</a>.</p>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<!-- ================= БЛОК 1. ЧТЕНИЕ ================= -->
+<section class="block" id="b1">
+<h2>Блок 1. Как читаются гласные; sh, ch, th, ee, ea, oo <small>новая тема · задания 1–3</small></h2>
+<p>В английском одна и та же гласная читается по-разному. Чаще всего это зависит от того, что стоит после неё. Правил много, но два главных случая покрывают большинство коротких слов.</p>
+
+<h3>Открытый и закрытый слог</h3>
+<ul>
+  <li><b>Открытый слог</b>: гласная стоит в конце слова (<i>me</i>, <i>go</i>) или после неё одна согласная и <b>немая e</b> на конце (<i>name</i>, <i>time</i>). Тогда гласная читается <b>как её название в алфавите</b>: a — «эй», e — «и», i — «ай», o — «оу», u — «ю». Сама e на конце не читается.</li>
+  <li><b>Закрытый слог</b>: после гласной идёт согласная, и немой e нет (<i>cat</i>, <i>bed</i>). Тогда звук <b>короткий</b>.</li>
+</ul>
+<div class="tablewrap">
+<table>
+  <tr><th>Буква</th><th>Открытый слог: как в алфавите</th><th>Закрытый слог: коротко</th></tr>
+  <tr><td class="l">a</td><td>[eɪ] «эй»: <span class="w">name</span>, <span class="w">late</span>, <span class="w">make</span></td><td>[æ] «э» широкое, рот открыт: <span class="w">cat</span>, <span class="w">bag</span>, <span class="w">man</span></td></tr>
+  <tr><td class="l">e</td><td>[iː] «и»: <span class="w">me</span>, <span class="w">we</span>, <span class="w">she</span>, <span class="w">these</span></td><td>[e] «э»: <span class="w">bed</span>, <span class="w">pen</span>, <span class="w">yes</span></td></tr>
+  <tr><td class="l">i</td><td>[aɪ] «ай»: <span class="w">time</span>, <span class="w">nice</span>, <span class="w">like</span></td><td>[ɪ] «и» краткое: <span class="w">sit</span>, <span class="w">big</span>, <span class="w">milk</span></td></tr>
+  <tr><td class="l">o</td><td>[əʊ] «оу»: <span class="w">no</span>, <span class="w">go</span>, <span class="w">home</span></td><td>[ɒ] «о» краткое: <span class="w">dog</span>, <span class="w">hot</span>, <span class="w">stop</span></td></tr>
+  <tr><td class="l">u</td><td>[juː] «ю»: <span class="w">use</span>, <span class="w">tube</span>, <span class="w">music</span></td><td>[ʌ] «а» краткое: <span class="w">bus</span>, <span class="w">cup</span>, <span class="w">sun</span></td></tr>
+  <tr><td class="l">y на конце</td><td>[aɪ] «ай»: <span class="w">my</span>, <span class="w">by</span>, <span class="w">why</span></td><td>—</td></tr>
+</table>
+</div>
+<p>Немая e меняет и звук, и смысл. Нажмите и сравните пары: <span class="w">plan — plane</span> (план — самолёт), <span class="w">pet — Pete</span> (питомец — Пит), <span class="w">kit — kite</span> (набор — воздушный змей), <span class="w">hop — hope</span> (прыгать — надежда), <span class="w">us — use</span> (нас — использовать).</p>
+<div class="box nb">
+  <b>Отсюда и разница he / hi:</b> в <i>he</i>, <i>she</i>, <i>we</i>, <i>me</i> буква e стоит в конце, открытый слог — «и»: [hiː] «хи». В <i>hi</i> и <i>I</i> буква i в конце — «ай»: [haɪ] «хай».
+  <br><b>Исключения</b> есть, их просто запоминают: <span class="w">have</span>, <span class="w">give</span>, <span class="w">love</span>, <span class="w">come</span>, <span class="w">some</span>, <span class="w">one</span>, <span class="w">two</span>, <span class="w">do</span>, <span class="w">you</span>.
+</div>
+
+<h3>Две буквы — один звук</h3>
+<div class="tablewrap">
+<table>
+  <tr><th>Буквы</th><th>Звук</th><th>Примеры</th></tr>
+  <tr><td class="l">sh</td><td>[ʃ] «ш», мягче русского</td><td><span class="w">she</span>, <span class="w">shop</span> магазин, <span class="w">fish</span> рыба</td></tr>
+  <tr><td class="l">ch</td><td>[tʃ] «ч»</td><td><span class="w">chair</span> стул, <span class="w">much</span> много, <span class="w">lunch</span> обед</td></tr>
+  <tr><td class="l">th</td><td>[θ] глухой: кончик языка между зубами, выдох; [ð] то же, но звонко</td><td>[θ]: <span class="w">thanks</span>, <span class="w">three</span>, <span class="w">think</span> думать; [ð]: <span class="w">this</span> это, <span class="w">the</span>, <span class="w">mother</span> мама</td></tr>
+  <tr><td class="l">ee</td><td>[iː] долгое «и»</td><td><span class="w">see</span> видеть, <span class="w">meet</span> встречать, <span class="w">green</span> зелёный</td></tr>
+  <tr><td class="l">ea</td><td>обычно [iː] долгое «и»</td><td><span class="w">tea</span> чай, <span class="w">eat</span> есть, <span class="w">please</span>; но <span class="w">bread</span> хлеб, <span class="w">head</span> голова — [e]</td></tr>
+  <tr><td class="l">oo</td><td>обычно [uː] долгое «у»; перед k и в нескольких словах — [ʊ] краткое «у»</td><td>[uː]: <span class="w">food</span> еда, <span class="w">room</span> комната, <span class="w">too</span> тоже; [ʊ]: <span class="w">book</span> книга, <span class="w">look</span> смотреть, <span class="w">good</span></td></tr>
+</table>
+</div>
+<p class="muted">Ещё полезно знать: <b>ph</b> = [f] (<span class="w">phone</span>), <b>wh</b> = [w] (<span class="w">what</span>, <span class="w">where</span>), <b>ck</b> = [k] (<span class="w">black</span> чёрный).</p>
+
+<section class="task" data-task="1" data-title="Открытый или закрытый слог">
+  <h3>Задание 1. Как читается выделенная гласная: как её название в алфавите или коротко?</h3>
+  <p class="muted">Смотрите, есть ли после гласной согласная и немая e на конце.</p>
+  <div class="sample">Образец: <i>bike</i> (велосипед), буква <b>i</b> → <b>как в алфавите</b> (i + k + немая e, «ай»)</div>
+  <div id="t1"></div>
+</section>
+
+<section class="task" data-task="2" data-title="sh, ch или th">
+  <h3>Задание 2. Какие буквы пропущены: sh, ch или th?</h3>
+  <p class="muted">В скобках — как слово звучит (транскрипция) и что значит. Звуки: [ʃ] — sh, [tʃ] — ch, [θ] и [ð] — th.</p>
+  <div class="sample">Образец: <i>___op</i> [ʃɒp] (магазин) → <b>sh</b></div>
+  <div id="t2"></div>
+</section>
+
+<section class="task" data-task="3" data-title="ee, ea, oo: какой звук">
+  <h3>Задание 3. Какой звук в слове?</h3>
+  <div class="sample">Образец: <i>green</i> (зелёный) → <b>[iː] долгое «и»</b></div>
+  <div id="t3"></div>
+</section>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<!-- ================= БЛОК 2. ЧИСЛА ================= -->
+<section class="block" id="b2">
+<h2>Блок 2. Числа 0–20, возраст, номер телефона <small>новая тема · задания 4–6</small></h2>
+<p>Нажимайте на числа и повторяйте вслух. Транскрипция дана там, где чтение не по правилам.</p>
+<div class="tablewrap">
+<table>
+  <tr><th>0–10</th><th></th><th>11–20</th><th></th></tr>
+  <tr><td class="l">0</td><td><span class="w">zero</span> [ˈzɪərəʊ]; в номере телефона — <span class="w">oh</span> [əʊ]</td><td class="l">11</td><td><span class="w">eleven</span> [ɪˈlevn]</td></tr>
+  <tr><td class="l">1</td><td><span class="w">one</span> [wʌn]</td><td class="l">12</td><td><span class="w">twelve</span> [twelv]</td></tr>
+  <tr><td class="l">2</td><td><span class="w">two</span> [tuː]</td><td class="l">13</td><td><span class="w">thirteen</span> [ˌθɜːˈtiːn]</td></tr>
+  <tr><td class="l">3</td><td><span class="w">three</span> [θriː]</td><td class="l">14</td><td><span class="w">fourteen</span> [ˌfɔːˈtiːn]</td></tr>
+  <tr><td class="l">4</td><td><span class="w">four</span> [fɔː]</td><td class="l">15</td><td><span class="w">fifteen</span> [ˌfɪfˈtiːn]</td></tr>
+  <tr><td class="l">5</td><td><span class="w">five</span></td><td class="l">16</td><td><span class="w">sixteen</span></td></tr>
+  <tr><td class="l">6</td><td><span class="w">six</span></td><td class="l">17</td><td><span class="w">seventeen</span></td></tr>
+  <tr><td class="l">7</td><td><span class="w">seven</span> [ˈsevn]</td><td class="l">18</td><td><span class="w">eighteen</span> [ˌeɪˈtiːn]</td></tr>
+  <tr><td class="l">8</td><td><span class="w">eight</span> [eɪt]</td><td class="l">19</td><td><span class="w">nineteen</span></td></tr>
+  <tr><td class="l">9</td><td><span class="w">nine</span></td><td class="l">20</td><td><span class="w">twenty</span> [ˈtwenti]</td></tr>
+  <tr><td class="l">10</td><td><span class="w">ten</span></td><td></td><td></td></tr>
+</table>
+</div>
+<div class="box nb">
+  <b>Где ошибаются:</b>
+  <ul>
+    <li>13–19 кончаются на <b>-teen</b>, ударение на нём: four<b>teen</b>. Но <b>thir</b>teen (не <i>threeteen</i>), <b>fif</b>teen (не <i>fiveteen</i>), <b>eigh</b>teen (одна t).</li>
+    <li>four, fourteen, но <b>forty</b> (40) — без u (эта ошибка была в тесте).</li>
+    <li><i>eight</i>: gh не читается, «эйт».</li>
+  </ul>
+</div>
+<h3>Возраст</h3>
+<p>Возраст по-английски говорят с <b>to be</b>: «я есть 17».</p>
+<ul>
+  <li><span class="w">How old are you?</span> — Сколько тебе (вам) лет?</li>
+  <li><span class="w">I'm seventeen.</span> или <span class="w">I'm seventeen years old.</span> — Мне 17 (лет). Слово <i>years</i> [jɪəz] («годы») можно не говорить.</li>
+</ul>
+<p class="muted">По-испански возраст «имеют» (<i>tengo 17 años</i>), а по-английски им «являются»: <i>I <b>am</b> 17</i>. Не <i>I have 17</i>.</p>
+<h3>Номер телефона</h3>
+<p>Номер читают <b>по одной цифре</b>. 0 называют <i>oh</i>, две одинаковые цифры подряд — <span class="w">double</span>, как буквы: 7 7 → <i>double seven</i>.</p>
+<ul>
+  <li><span class="w">What's your phone number?</span> — Какой у тебя номер телефона?</li>
+  <li><span class="w">It's oh, six, double four, two, nine.</span> — 0 6 4 4 2 9.</li>
+</ul>
+
+<section class="task" data-task="4" data-title="Число словом">
+  <h3>Задание 4. Напишите число словом</h3>
+  <p class="muted">Сначала попробуйте без таблицы.</p>
+  <div class="sample">Образец: <i>6</i> → <b>six</b></div>
+  <div id="t4"></div>
+</section>
+
+<section class="task" data-task="5" data-title="Посчитайте по-английски">
+  <h3>Задание 5. Посчитайте и напишите ответ словом</h3>
+  <p class="muted"><i>plus</i> — плюс (+), <i>minus</i> — минус (−).</p>
+  <div class="sample">Образец: <i>three plus one</i> → <b>four</b></div>
+  <div id="t5"></div>
+</section>
+
+<section class="task" data-task="6" data-title="Номер телефона">
+  <h3>Задание 6. Номер продиктовали. Запишите его цифрами</h3>
+  <div class="sample">Образец: <i>oh, six, double four, two, nine</i> → <b>064429</b></div>
+  <div id="t6"></div>
+</section>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<!-- ================= БЛОК 3. ОТРИЦАНИЕ ================= -->
+<section class="block" id="b3">
+<h2>Блок 3. I'm not, isn't, aren't: отрицание <small>новая тема · задания 7–10</small></h2>
+<p>Чтобы сказать «не», после <b>am / is / are</b> ставят <b>not</b>. По-русски «не» стоит перед словом («я <b>не</b> дома»), по-английски — после глагола: <i>I am <b>not</b> at home.</i></p>
+<div class="tablewrap">
+<table>
+  <tr><th>Кто</th><th>Полная форма</th><th>Краткая (в речи)</th></tr>
+  <tr><td class="l">я</td><td><span class="w">I am not</span></td><td><span class="w">I'm not</span></td></tr>
+  <tr><td class="l">он, она, оно</td><td><span class="w">he is not</span>, <span class="w">she is not</span>, <span class="w">it is not</span></td><td><span class="w">he isn't</span> [ˈɪznt], <span class="w">she isn't</span>, <span class="w">it isn't</span></td></tr>
+  <tr><td class="l">ты / вы, мы, они</td><td><span class="w">you are not</span>, <span class="w">we are not</span>, <span class="w">they are not</span></td><td><span class="w">you aren't</span> [ɑːnt], <span class="w">we aren't</span>, <span class="w">they aren't</span></td></tr>
+</table>
+</div>
+<p>Примеры: <span class="w">I'm not busy today.</span> Я сегодня не занята. <span class="w">Lisa isn't from Spain. She's from Italy.</span> Лиза не из Испании. Она из Италии. <span class="w">It isn't late.</span> Ещё не поздно. <span class="w">We aren't tired.</span> Мы не устали. <span class="w">My name isn't Ann. It's Anna.</span> Меня зовут не Энн, а Анна.</p>
+<div class="box nb">
+  <b>Запомните:</b>
+  <ul>
+    <li>У <b>I</b> только одна краткая форма: <i>I'm not</i>. Формы «amn't» нет.</li>
+    <li>Можно сказать и <i>he's not</i>, <i>we're not</i>: значит то же, что <i>he isn't</i>, <i>we aren't</i>. Все варианты верны.</li>
+    <li>В испанском <i>no</i> стоит перед глаголом (<i>No estoy en casa</i>), в английском <i>not</i> — после <i>am / is / are</i>.</li>
+  </ul>
+</div>
+<p><b>Слова для заданий:</b> <span class="w">ready</span> [ˈredi] готов(а), <span class="w">late</span> поздно; опоздавший, <span class="w">hot</span> жарко, горячий, <span class="w">married</span> [ˈmærid] женат, замужем, <span class="w">new</span> [njuː] новый, <span class="w">phone</span> телефон, <span class="w">right</span> прав(а).</p>
+
+<section class="task" data-task="7" data-title="Сделайте отрицание">
+  <h3>Задание 7. Сделайте предложение отрицательным</h3>
+  <p class="muted">Можно полной или краткой формой.</p>
+  <div class="sample">Образец: <i>I'm tired.</i> → <b>I'm not tired.</b></div>
+  <div id="t7"></div>
+</section>
+
+<section class="task" data-task="8" data-title="'m not, isn't или aren't">
+  <h3>Задание 8. Выберите 'm not, isn't или aren't</h3>
+  <div class="sample">Образец: <i>She ___ at home.</i> → <b>isn't</b></div>
+  <div id="t8"></div>
+</section>
+
+<section class="task" data-task="9" data-title="Перевод на английский">
+  <h3>Задание 9. Переведите на английский</h3>
+  <div class="sample">Образец: <i>Я не голодна.</i> → <b>I'm not hungry.</b></div>
+  <div id="t9"></div>
+</section>
+
+<section class="task" data-task="10" data-title="Перевод на русский">
+  <h3>Задание 10. Переведите на русский</h3>
+  <div class="sample">Образец: <i>He isn't at work.</i> → <b>Он не на работе.</b></div>
+  <div id="t10"></div>
+</section>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<!-- ================= БЛОК 4. ПОВТОРЕНИЕ ================= -->
+<section class="block" id="b4">
+<h2>Блок 4. Повторение урока 01 <small>повторение · задания 11–15</small></h2>
+<div class="box">
+  <ul>
+    <li><span class="w">he</span> [hiː] «хи» — он; <span class="w">hi</span> [haɪ] «хай» — привет.</li>
+    <li><b>from</b> — из (откуда): <i>She's from Rome.</i> <b>in</b> — в (где): <i>She's in Paris now.</i></li>
+    <li>Как дела? — <span class="w">I'm fine.</span> / <span class="w">I'm OK.</span> / <span class="w">Not bad.</span></li>
+    <li>Обращение переводим, предложение начинаем с заглавной буквы.</li>
+  </ul>
+</div>
+
+<section class="task" data-task="11" data-title="He или Hi">
+  <h3>Задание 11. He или Hi?</h3>
+  <div class="sample">Образец: <i>___ is at home.</i> → <b>He</b></div>
+  <div id="t11"></div>
+</section>
+
+<section class="task" data-task="12" data-title="from или in">
+  <h3>Задание 12. from или in?</h3>
+  <div class="sample">Образец: <i>She's ___ Italy.</i> (Она из Италии.) → <b>from</b></div>
+  <div id="t12"></div>
+</section>
+
+<section class="task" data-task="13" data-title="Слово по буквам">
+  <h3>Задание 13. Слово продиктовали по буквам. Напишите его</h3>
+  <div class="sample">Образец: <i>си, эй, ти</i> → <b>cat</b></div>
+  <div id="t13"></div>
+</section>
+
+<section class="task" data-task="14" data-title="Перевод фраз">
+  <h3>Задание 14. Переведите на английский</h3>
+  <div class="sample">Образец: <i>Привет, Анна! Я из Казани.</i> → <b>Hi, Anna! I'm from Kazan.</b></div>
+  <div id="t14"></div>
+</section>
+
+<section class="task" data-task="15" data-title="О себе">
+  <h3>Задание 15. Расскажите о себе</h3>
+  <p>Напишите 3–4 предложения: сколько вам лет (числом-словом, если до 20, или цифрами), откуда вы, где вы сейчас, как у вас дела. Добавьте одно-два предложения с <i>not</i> — чем вы <b>не</b> являетесь или где вы <b>не</b> находитесь.</p>
+  <div class="sample">Образец: <i>Hi! I'm Tom. I'm nineteen. I'm from London, but I'm in Madrid now. I'm not tired, I'm fine.</i></div>
+  <label class="item"><span class="q">Ваш текст:</span><textarea data-q="1" data-label="О себе" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></label>
+</section>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<section class="block" id="b9">
+<section class="task" data-task="16" data-title="Вопросы и заметки">
+  <h3>Вопросы и заметки (необязательно)</h3>
+  <label class="item"><span class="q">Что осталось непонятным? Урок был лёгким, нормальным или трудным? Сколько примерно заняло времени?</span><textarea data-q="1" data-label="Вопросы"></textarea></label>
+</section>
+</section>
+
+<h2 id="send">Отправка ответов</h2>
+<p>Нажмите кнопку — в буфер обмена скопируется текст с номером урока, датой, временем на странице и ответами из всех блоков. Вставьте его в сообщение и отправьте.</p>
+<button id="copyBtn" type="button">Скопировать ответы</button>
+<div id="copyMsg" role="status"></div>
+<textarea id="copyOut" readonly></textarea>
+<p class="muted" style="margin-top:24px">Ответы сохраняются в этом браузере автоматически <span class="saved" id="savedMark"></span>. <button class="secondary" id="resetBtn" type="button">Очистить ответы</button></p>
+
+</main>
+<script>
+(function () {
+  'use strict';
+  var LESSON = '02';
+  var TITLE = 'Правила чтения, числа 0–20, I\'m not / isn\'t / aren\'t';
+  var KEY = 'english-course:lesson-' + LESSON;
+
+  // ---------- генерация однотипных заданий ----------
+  function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function selectRow(n, labelHtml, label, opts) {
+    var o = '<option value="">— выберите —</option>' + opts.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('');
+    return '<label class="item"><span class="q">' + n + ') ' + labelHtml + '</span><select data-q="' + n + '" data-label="' + esc(label) + '">' + o + '</select></label>';
+  }
+  function inputRow(n, labelHtml, label, wide) {
+    return '<label class="item' + (wide ? '' : ' row') + '"><span class="q">' + n + ') ' + labelHtml + '</span><input type="text" data-q="' + n + '" data-label="' + esc(label) + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>';
+  }
+  // items: [labelHtml, label] или строка (тогда labelHtml = <span class="en">строка</span>)
+  function norm(it) { return typeof it === 'string' ? ['<span class="en">' + esc(it) + '</span>', it] : it; }
+  function fillInputs(id, items, wide, start) {
+    var box = document.getElementById(id);
+    items.forEach(function (it, i) { it = norm(it); box.appendChild(el(inputRow((start || 0) + i + 1, it[0], it[1], wide))); });
+  }
+  function fillSelects(id, items, opts, start) {
+    var box = document.getElementById(id);
+    items.forEach(function (it, i) { it = norm(it); box.appendChild(el(selectRow((start || 0) + i + 1, it[0], it[1], opts))); });
+  }
+  // английское слово + русский перевод: ['museum', 'музей'] → «museum (музей)»
+  function gl(p) { return ['<span class="en">' + esc(p[0]) + '</span> <span class="muted">(' + esc(p[1]) + ')</span>', p[0] + ' (' + p[1] + ')']; }
+  // английская фраза + русская подсказка в скобках
+  function hint(p) { return ['<span class="en">' + esc(p[0]) + '</span> <span class="muted">(' + esc(p[1]) + ')</span>', p[0] + ' (' + p[1] + ')']; }
+  // русская подпись без курсива
+  function ru(s) { return [esc(s), s]; }
+
+  // у каждого пункта свои варианты: [фраза, [варианты]]
+  function fillChoice(id, items, start) {
+    var box = document.getElementById(id);
+    items.forEach(function (it, i) { var p = norm(it[0]); box.appendChild(el(selectRow((start || 0) + i + 1, p[0], p[1], it[1]))); });
+  }
+
+  // Блок 1. Чтение
+  // слово + перевод + выделенная буква
+  function vow(p) { return ['<span class="en">' + esc(p[0]) + '</span> <span class="muted">(' + esc(p[1]) + ')</span>, буква <b>' + esc(p[2]) + '</b>', p[0] + ' (' + p[1] + '), буква ' + p[2]]; }
+  fillSelects('t1', [
+    ['five', 'пять', 'i'],
+    ['ten', 'десять', 'e'],
+    ['lake', 'озеро', 'a'],
+    ['box', 'коробка', 'o'],
+    ['nose', 'нос', 'o'],
+    ['cute', 'милый', 'u'],
+    ['fun', 'веселье', 'u'],
+    ['hat', 'шляпа', 'a'],
+    ['rice', 'рис', 'i'],
+    ['desk', 'письменный стол', 'e']
+  ].map(vow), ['как в алфавите', 'коротко']);
+  // пропуск + транскрипция + перевод
+  function gap(p) { return ['<span class="en">' + esc(p[0]) + '</span> ' + esc(p[1]) + ' <span class="muted">(' + esc(p[2]) + ')</span>', p[0] + ' ' + p[1] + ' (' + p[2] + ')']; }
+  fillSelects('t2', [
+    ['___oe', '[ʃuː]', 'туфля'],
+    ['___eese', '[tʃiːz]', 'сыр'],
+    ['___ursday', '[ˈθɜːzdeɪ]', 'четверг'],
+    ['wa___', '[wɒʃ]', 'мыть'],
+    ['tea___', '[tiːtʃ]', 'учить, преподавать'],
+    ['bro___er', '[ˈbrʌðə]', 'брат'],
+    ['___ip', '[ʃɪp]', 'корабль'],
+    ['___icken', '[ˈtʃɪkɪn]', 'курица']
+  ].map(gap), ['sh', 'ch', 'th']);
+  fillSelects('t3', [
+    ['feet', 'ступни, ноги'],
+    ['school', 'школа'],
+    ['cook', 'готовить'],
+    ['sea', 'море'],
+    ['week', 'неделя'],
+    ['spoon', 'ложка'],
+    ['took', 'взял'],
+    ['meat', 'мясо']
+  ].map(gl), ['[iː] долгое «и»', '[uː] долгое «у»', '[ʊ] краткое «у»']);
+
+  // Блок 2. Числа
+  fillInputs('t4', ['7', '12', '15', '8', '11', '13', '20', '18'].map(ru));
+  fillInputs('t5', [
+    'two plus four',
+    'ten plus nine',
+    'twenty minus six',
+    'eight plus nine',
+    'five plus five',
+    'twelve minus twelve'
+  ]);
+  fillInputs('t6', [
+    'oh, seven, double one, four, nine',
+    'nine, double three, oh, six, two',
+    'five, eight, two, double oh, seven'
+  ], true);
+
+  // Блок 3. Отрицание
+  fillInputs('t7', [
+    'I\'m hungry.',
+    'She\'s at work.',
+    'We are ready.',
+    'It\'s hot today.',
+    'They\'re from Moscow.',
+    'You are late.',
+    'Tom is married.',
+    'My phone is new.'
+  ], true);
+  fillSelects('t8', [
+    'I ___ from London.',
+    'Anna ___ at home.',
+    'My friends ___ here.',
+    'London ___ hot today.',
+    'We ___ tired.',
+    'He ___ hungry.',
+    'You ___ at work today.',
+    'I ___ married.'
+  ], ['\'m not', 'isn\'t', 'aren\'t']);
+  fillInputs('t9', [
+    'Я не устала.',
+    'Она не из России.',
+    'Мы не на работе, мы дома.',
+    'Не холодно.',
+    'Ему не пятнадцать лет, ему двенадцать.',
+    'Его зовут не Том.'
+  ].map(ru), true);
+  fillInputs('t10', [
+    'We aren\'t hungry, thanks.',
+    'Anna isn\'t at home. She\'s at work.',
+    'They aren\'t ready.'
+  ], true);
+
+  // Блок 4. Повторение
+  fillSelects('t11', [
+    '___, Anna! How are you?',
+    'This is Tom. ___ is my friend.',
+    '___ is twelve.',
+    '___! My name is Kate.',
+    'Where is Tom? ___ is at work.',
+    '___ is from London.'
+  ], ['He', 'Hi']);
+  fillSelects('t12', [
+    ['I\'m ___ Kazan.', 'Я из Казани.'],
+    ['Anna is ___ Madrid now.', 'Анна сейчас в Мадриде.'],
+    ['We\'re ___ Spain now.', 'Мы сейчас в Испании.'],
+    ['Tom isn\'t ___ London.', 'Том не из Лондона.'],
+    ['My friends are ___ Moscow.', 'Мои друзья в Москве.'],
+    ['Where are you ___?', 'Откуда ты?']
+  ].map(hint), ['from', 'in']);
+  fillInputs('t13', [
+    'эл, оу, эн, ди, оу, эн',
+    'и, ай, джи, эйч, ти',
+    'ти, дабл-ю, и, эл, ви, и',
+    'пи, эйч, оу, эн, и'
+  ].map(ru));
+  fillInputs('t14', [
+    'Неплохо, спасибо. А у тебя?',
+    'Я не из Испании, я из России.',
+    'Он в Москве, ему двадцать лет.',
+    'Приятно познакомиться, Анна. Я Кейт.'
+  ].map(ru), true);
+
+  // ---------- хранение ----------
+  var state;
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+  state.answers = state.answers || {};
+  state.seconds = state.seconds || 0;
+  var storageOk = true;
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); storageOk = true; } catch (e) { storageOk = false; }
+  }
+  function fieldId(f) { return f.closest('[data-task]').getAttribute('data-task') + '.' + f.getAttribute('data-q'); }
+  var fields = Array.prototype.slice.call(document.querySelectorAll('[data-task] [data-q]'));
+  fields.forEach(function (f) {
+    var id = fieldId(f);
+    if (state.answers[id] != null) f.value = state.answers[id];
+    var h = function () {
+      state.answers[id] = f.value; save();
+      var m = document.getElementById('savedMark'); m.textContent = storageOk ? '✓ сохранено' : '⚠ не удалось сохранить (приватный режим?)';
+    };
+    f.addEventListener('input', h); f.addEventListener('change', h);
+  });
+
+  // ---------- таймер (только когда вкладка видима) ----------
+  var timeVal = document.getElementById('timeVal');
+  function fmt(s) {
+    s = Math.floor(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+    return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (ss < 10 ? '0' : '') + ss;
+  }
+  function fmtLong(s) {
+    s = Math.floor(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+    return (h ? h + ' ч ' : '') + m + ' мин ' + ss + ' с';
+  }
+  var last = Date.now();
+  function tick() {
+    var now = Date.now();
+    if (document.visibilityState === 'visible') {
+      var d = (now - last) / 1000;
+      if (d > 0 && d < 5) { state.seconds += d; save(); } // большие разрывы (сон устройства) не считаем
+    }
+    last = now;
+    timeVal.textContent = fmt(state.seconds);
+  }
+  document.addEventListener('visibilitychange', function () { last = Date.now(); if (document.visibilityState !== 'visible') save(); });
+  window.addEventListener('pagehide', save);
+  timeVal.textContent = fmt(state.seconds);
+  setInterval(tick, 1000);
+
+  // ---------- копирование ответов ----------
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function buildText() {
+    var d = new Date();
+    var lines = [
+      'Урок ' + LESSON + '. ' + TITLE,
+      'Дата: ' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes()),
+      'Время на странице: ' + fmtLong(state.seconds)
+    ];
+    Array.prototype.forEach.call(document.querySelectorAll('[data-task]'), function (sec) {
+      lines.push('');
+      lines.push('Задание ' + sec.getAttribute('data-task') + '. ' + sec.getAttribute('data-title'));
+      Array.prototype.forEach.call(sec.querySelectorAll('[data-q]'), function (f) {
+        var v = (f.value || '').trim();
+        lines.push(sec.getAttribute('data-task') + '.' + f.getAttribute('data-q') + ') ' + f.getAttribute('data-label') + ' — ' + (v ? v.replace(/\s*\n\s*/g, ' / ') : '(нет ответа)'));
+      });
+    });
+    return lines.join('\n');
+  }
+  var out = document.getElementById('copyOut'), msg = document.getElementById('copyMsg');
+  function fallback(text) {
+    out.style.display = 'block'; out.value = text;
+    out.focus(); out.select(); try { out.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (ok) { msg.className = 'ok'; msg.textContent = 'Скопировано ✓ Вставьте текст в сообщение.'; }
+    else { msg.className = ''; msg.textContent = 'Автоматически скопировать не получилось. Текст ниже выделен — скопируйте его вручную (долгое нажатие → «Копировать»).'; }
+  }
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    tick();
+    var text = buildText();
+    out.value = text;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        out.style.display = 'block';
+        msg.className = 'ok'; msg.textContent = 'Скопировано ✓ Вставьте текст в сообщение. Ниже — что именно скопировано.';
+      }, function () { fallback(text); });
+    } else { fallback(text); }
+  });
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    if (!confirm('Удалить все ответы этого урока? Время на странице сохранится.')) return;
+    state.answers = {}; save();
+    fields.forEach(function (f) { f.value = ''; });
+  });
+
+  // ---------- озвучка (Web Speech API, если есть) ----------
+  var synth = window.speechSynthesis;
+  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+    var n = document.getElementById('ttsNote'); if (n) n.style.display = 'none';
+    Array.prototype.forEach.call(document.querySelectorAll('.w'), function (w) { w.className = 'en'; });
+    return;
+  }
+  var voice = null;
+  function pickVoice() {
+    var vs = synth.getVoices() || [];
+    voice = vs.filter(function (v) { return /^en[-_]GB/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en[-_]US/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en/i.test(v.lang); })[0] || null;
+  }
+  pickVoice();
+  if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice); else synth.onvoiceschanged = pickVoice;
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('.w') : null;
+    if (!t) return;
+    e.preventDefault();
+    var u = new SpeechSynthesisUtterance(t.textContent.replace(/[—\/]/g, ', '));
+    u.lang = voice ? voice.lang.replace('_', '-') : 'en-GB'; u.rate = 0.8; if (voice) u.voice = voice;
+    synth.cancel(); synth.speak(u);
+  });
+})();
+</script>
+</body>
+</html>
