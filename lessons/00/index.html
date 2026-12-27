@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 00. Тест уровня (A1–C1)</title>
+<script>
+/* Тема: по системной настройке, кнопка ◐ запоминает выбор (общий ключ для всего сайта). */
+(function () {
+  var d = document.documentElement, K = 'english-course:theme', mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null, mem = null;
+  function saved() { if (mem) return mem; try { return localStorage.getItem(K); } catch (e) { return null; } }
+  function apply() { var t = saved(); d.classList.toggle('dark', t ? t === 'dark' : !!(mq && mq.matches)); }
+  apply();
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply); }
+  window.englishTheme = { toggle: function () { mem = d.classList.contains('dark') ? 'light' : 'dark'; try { localStorage.setItem(K, mem); } catch (e) {} apply(); } };
+})();
+</script>
+<style>
+  :root { --fg:#1d1d1f; --muted:#6b6b70; --bg:#fff; --soft:#f4f4f6; --line:#dedee3; --accent:#b3261e; --ok:#1b7f3b; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+  body { margin:0; font:17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 12px 16px 80px; }
+  h1 { font-size: 1.45em; line-height:1.25; margin: 8px 0 4px; }
+  h2 { font-size: 1.2em; margin: 32px 0 8px; padding-top: 8px; border-top: 2px solid var(--line); }
+  h3 { font-size: 1.05em; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .muted { color: var(--muted); font-size: .92em; }
+  .en { font-style: italic; }
+  .w { font-style: italic; text-decoration: underline dotted #999; text-underline-offset: 3px; cursor: pointer; }
+  .w:active { background: #ffe9a8; }
+  .box { background: var(--soft); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+  .nb { border-left: 4px solid var(--accent); }
+  .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0; }
+  table { border-collapse: collapse; font-size: .93em; min-width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; text-align: left; }
+  th { background: var(--soft); }
+  td.l { font-weight: 700; white-space: nowrap; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 3px 0; }
+  .plan li { margin: 2px 0; }
+  .bad { color: var(--accent); text-decoration: line-through; }
+  .good { color: var(--ok); font-weight: 700; }
+  .sample { background: #eef6ee; border-radius: 8px; padding: 6px 10px; margin: 6px 0; font-size: .95em; }
+  .block { scroll-margin-top: 44px; }
+  .block > h2 { border-top: 0; margin-top: 40px; padding: 8px 12px; border-radius: 10px; background: var(--soft); border-left: 5px solid var(--accent); }
+  .block > h2 small { display: block; font-size: .7em; font-weight: 400; color: var(--muted); }
+  .totop { display: block; text-align: right; font-size: .85em; margin-top: 4px; }
+  .task { background: #fafafa; border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px 14px; margin: 18px 0; }
+  .task h3 { margin-top: 12px; }
+  .item { display: block; margin: 10px 0; }
+  .item .q { display: block; margin-bottom: 3px; }
+  input[type=text], textarea, select { width: 100%; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid #c8c8ce; border-radius: 8px; background: #fff; color: var(--fg); }
+  textarea { min-height: 70px; resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid #8ab4f8; border-color: #8ab4f8; }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .row .q { flex: 0 0 auto; min-width: 7.5em; margin: 0; }
+  .row input, .row select { flex: 1 1 auto; }
+  #timer { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.95); border-bottom: 1px solid var(--line); padding: 6px 16px; font-size: .9em; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+  #timer b { color: var(--fg); font-variant-numeric: tabular-nums; }
+  button { font: inherit; font-size: 17px; padding: 12px 18px; border-radius: 10px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+  button.secondary { background: var(--soft); color: var(--fg); border: 1px solid var(--line); font-size: 15px; padding: 8px 12px; }
+  #themeBtn { font-size: 15px; line-height: 1; padding: 4px 9px; margin-left: 10px; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 8px; }
+  #copyOut { margin-top: 12px; min-height: 220px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; display: none; }
+  #copyMsg { margin-top: 8px; font-weight: 600; }
+  #copyMsg.ok { color: var(--ok); }
+  .saved { color: var(--ok); font-size: .85em; }
+  a { color: #1a56c4; }
+  .pct td.n, .pct th.n { text-align: right; white-space: nowrap; }
+  .lo { color: var(--accent); font-weight: 700; }
+  .hi { color: var(--ok); font-weight: 700; }
+  @media (max-width: 420px) { .row { display: block; } .row .q { margin-bottom: 3px; } }
+  /* ---------- тёмная тема ---------- */
+  html.dark { color-scheme: dark; --fg:#e6e6ea; --muted:#a0a0a8; --bg:#121214; --soft:#1f1f24; --line:#34343b; --accent:#ee6b62; --ok:#5cc878; }
+  html.dark .w { text-decoration-color: #777; }
+  html.dark .w:active { background: #5c4a12; }
+  html.dark .sample { background: #17311f; }
+  html.dark .task { background: #18181c; }
+  html.dark input[type=text], html.dark textarea, html.dark select { background: #1c1c21; border-color: #3d3d45; color: var(--fg); }
+  html.dark #timer { background: rgba(18,18,20,.95); }
+  html.dark button { background: #c8443c; }
+  html.dark button.secondary { background: var(--soft); color: var(--fg); }
+  html.dark #themeBtn { background: transparent; }
+  html.dark a { color: #8ab4f8; }
+</style>
+<body>
+<div id="timer"><span><a href="../../">← все уроки</a></span><span>⏱ <b id="timeVal">0:00</b><button id="themeBtn" type="button" onclick="englishTheme.toggle()" aria-label="Светлая или тёмная тема">◐</button></span></div>
+<main>
+
+<h1 id="top">Урок 00. Тест уровня (A1–C1)</h1>
+<p class="muted">Диагностика перед началом курса. Задания составлены по темам учебников Cambridge: Essential Grammar in Use (A1–A2), English Grammar in Use (B1–B2), Advanced Grammar in Use (C1) и English Vocabulary in Use. По результатам будет составлен план курса и урок 01.</p>
+
+<div class="box nb">
+  <b>Это не экзамен, а способ понять, с чего начать.</b> Задания идут от простого к сложному: от A1 (начальный) до C1 (продвинутый). <b>Не знаете — пропускайте</b>, пустой ответ лучше угаданного. Не пользуйтесь словарём и переводчиком: важно увидеть, что вы знаете сами.<br>
+  Если два задания подряд почти целиком непонятны, переходите сразу к <a href="#b6">чтению</a> и <a href="#b7">письму</a> и сделайте там, что получится.
+</div>
+
+<div class="box">
+  <b>План (~45 минут; если не уложились, ничего страшного)</b>
+  <ol class="plan">
+    <li><a href="#b0">О себе</a> — задание 1, ~2 мин.</li>
+    <li><a href="#b1">Блок 1. A1</a> — задания 2–4, ~7 мин.</li>
+    <li><a href="#b2">Блок 2. A2</a> — задания 5–7, ~7 мин.</li>
+    <li><a href="#b3">Блок 3. B1</a> — задания 8–10, ~7 мин.</li>
+    <li><a href="#b4">Блок 4. B2</a> — задания 11–13, ~7 мин.</li>
+    <li><a href="#b5">Блок 5. C1</a> — задания 14–16, ~4 мин.</li>
+    <li><a href="#b6">Блок 6. Чтение</a> — задания 17–18, ~5 мин.</li>
+    <li><a href="#b7">Блок 7. Письмо</a> — задание 19, ~6–10 мин.</li>
+    <li><a href="#send">Отправка ответов</a>.</li>
+  </ol>
+  <p class="muted">Ответы сохраняются сами: можно закрыть страницу и вернуться позже. В переводах пишите предложение целиком. Пропуск в английском предложении обозначен <b>___</b>.</p>
+</div>
+
+<!-- ================= О СЕБЕ ================= -->
+<section class="block" id="b0">
+<h2>О себе <small>без оценки · задание 1</small></h2>
+<p>Несколько вопросов, чтобы план курса подходил вам. Отвечайте по-русски.</p>
+<section class="task" data-task="1" data-title="Вопросы о себе">
+  <h3>Задание 1. Вопросы о себе</h3>
+  <label class="item"><span class="q">1) Сколько и как вы учили английский раньше?</span><select data-q="1" data-label="Опыт изучения"><option value="">— выберите —</option><option>Не учила</option><option>Немного в школе</option><option>В школе и в вузе</option><option>Курсы, репетитор или приложения</option><option>Пользуюсь английским на работе или в поездках</option></select></label>
+  <label class="item"><span class="q">2) Когда вы в последний раз занимались английским или пользовались им?</span><input type="text" data-q="2" data-label="Последний раз занималась" autocomplete="off"></label>
+  <label class="item"><span class="q">3) Зачем вам английский? Что важнее всего: говорить, понимать на слух, читать, писать?</span><textarea data-q="3" data-label="Цель и что важнее"></textarea></label>
+</section>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<!-- ================= A1 ================= -->
+<section class="block" id="b1">
+<h2>Блок 1. A1 <small>начальный уровень · задания 2–4</small></h2>
+
+<section class="task" data-task="2" data-title="A1. Грамматика: выберите вариант">
+  <h3>Задание 2. Выберите вариант, который подходит</h3>
+  <div class="sample">Образец: <i>I ___ from Russia.</i> → <b>am</b></div>
+  <div id="t2"></div>
+</section>
+
+<section class="task" data-task="3" data-title="A1. Слова: по-английски">
+  <h3>Задание 3. Напишите слово по-английски</h3>
+  <div class="sample">Образец: <i>кошка</i> → <b>cat</b></div>
+  <div id="t3"></div>
+</section>
+
+<section class="task" data-task="4" data-title="A1. Перевод на английский">
+  <h3>Задание 4. Переведите на английский</h3>
+  <div class="sample">Образец: <i>Я люблю чай.</i> → <b>I like tea.</b></div>
+  <div id="t4"></div>
+</section>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<!-- ================= A2 ================= -->
+<section class="block" id="b2">
+<h2>Блок 2. A2 <small>элементарный уровень · задания 5–7</small></h2>
+
+<section class="task" data-task="5" data-title="A2. Грамматика: выберите вариант">
+  <h3>Задание 5. Выберите вариант, который подходит</h3>
+  <div id="t5"></div>
+</section>
+
+<section class="task" data-task="6" data-title="A2. Слова: выберите вариант">
+  <h3>Задание 6. Выберите слово, которое подходит</h3>
+  <div id="t6"></div>
+</section>
+
+<section class="task" data-task="7" data-title="A2. Перевод">
+  <h3>Задание 7. Переведите</h3>
+  <p class="muted">Первые две фразы — на русский, следующие две — на английский.</p>
+  <div id="t7"></div>
+</section>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<!-- ================= B1 ================= -->
+<section class="block" id="b3">
+<h2>Блок 3. B1 <small>средний уровень · задания 8–10</small></h2>
+
+<section class="task" data-task="8" data-title="B1. Грамматика: выберите вариант">
+  <h3>Задание 8. Выберите вариант, который подходит</h3>
+  <div id="t8"></div>
+</section>
+
+<section class="task" data-task="9" data-title="B1. Слова: выберите вариант">
+  <h3>Задание 9. Выберите слово, которое подходит</h3>
+  <div id="t9"></div>
+</section>
+
+<section class="task" data-task="10" data-title="B1. Перевод">
+  <h3>Задание 10. Переведите</h3>
+  <p class="muted">Первая фраза — на русский, остальные — на английский.</p>
+  <div id="t10"></div>
+</section>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<!-- ================= B2 ================= -->
+<section class="block" id="b4">
+<h2>Блок 4. B2 <small>выше среднего · задания 11–13</small></h2>
+
+<section class="task" data-task="11" data-title="B2. Грамматика: выберите вариант">
+  <h3>Задание 11. Выберите вариант, который подходит</h3>
+  <div id="t11"></div>
+</section>
+
+<section class="task" data-task="12" data-title="B2. Словообразование">
+  <h3>Задание 12. Образуйте от слова в скобках слово, которое подходит в предложение</h3>
+  <p class="muted">Напишите только нужное слово.</p>
+  <div class="sample">Образец: <i>She is a very ___ singer. (TALENT)</i> → <b>talented</b></div>
+  <div id="t12"></div>
+</section>
+
+<section class="task" data-task="13" data-title="B2. Перевод">
+  <h3>Задание 13. Переведите</h3>
+  <p class="muted">Первая фраза — на русский, остальные — на английский.</p>
+  <div id="t13"></div>
+</section>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<!-- ================= C1 ================= -->
+<section class="block" id="b5">
+<h2>Блок 5. C1 <small>продвинутый уровень · задания 14–16</small></h2>
+
+<section class="task" data-task="14" data-title="C1. Грамматика: выберите вариант">
+  <h3>Задание 14. Выберите вариант, который подходит</h3>
+  <div id="t14"></div>
+</section>
+
+<section class="task" data-task="15" data-title="C1. Слова: выберите вариант">
+  <h3>Задание 15. Выберите слово, которое подходит</h3>
+  <div id="t15"></div>
+</section>
+
+<section class="task" data-task="16" data-title="C1. Перевод">
+  <h3>Задание 16. Переведите</h3>
+  <p class="muted">Первая фраза — на русский, вторая — на английский.</p>
+  <div id="t16"></div>
+</section>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<!-- ================= ЧТЕНИЕ ================= -->
+<section class="block" id="b6">
+<h2>Блок 6. Чтение <small>A2 и B2 · задания 17–18</small></h2>
+
+<section class="task" data-task="17" data-title="A2. Чтение: письмо">
+  <h3>Задание 17. Прочитайте письмо и выберите: верно, неверно или в тексте не сказано</h3>
+  <div class="box en">
+    Hi Laura,<br>
+    Thanks for your message! I'm writing from Edinburgh. I arrived here on Tuesday with my cousin Mark. The city is beautiful, but the weather is terrible — it has rained every day. Our hotel is small and quite old, but it's very close to the castle, so we walk everywhere. Yesterday we visited a museum, and in the evening we went to a concert. Tomorrow we're taking the train to Glasgow, where Mark's friend lives. I'll be back home on Sunday. See you next week!<br>
+    Love,<br>Emma
+  </div>
+  <div id="t17"></div>
+</section>
+
+<section class="task" data-task="18" data-title="B2. Чтение: статья">
+  <h3>Задание 18. Прочитайте текст и ответьте на вопросы</h3>
+  <p class="muted">В вопросах 3–4 отвечайте по-русски, коротко.</p>
+  <div class="box en">
+    Most of us know that sleep matters, yet many people treat it as a luxury rather than a necessity. Researchers have found that adults who regularly sleep less than six hours a night are more likely to suffer from heart disease, depression and weight gain. What is less widely known is that the effects of a single bad night can be measured the next day: concentration drops, reaction times slow down, and people tend to make riskier decisions. Interestingly, many sleep-deprived people underestimate how impaired they are, which makes the problem particularly dangerous on the road. Experts recommend going to bed and getting up at the same time every day, even at weekends, and avoiding screens for at least an hour before bed.
+  </div>
+  <div id="t18"></div>
+</section>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<!-- ================= ПИСЬМО ================= -->
+<section class="block" id="b7">
+<h2>Блок 7. Письмо <small>A1–C1 · задание 19</small></h2>
+<p>Напишите по-английски столько, сколько получится. Если третье задание слишком трудное — пропустите его. Ошибки не страшны: по ним и будет видно, что повторить.</p>
+<section class="task" data-task="19" data-title="Письмо">
+  <h3>Задание 19. Небольшие письменные ответы</h3>
+  <label class="item"><span class="q">1) <b>A1–A2.</b> Расскажите о себе: где вы живёте, чем занимаетесь, что любите делать (4–5 предложений).</span><textarea data-q="1" data-label="О себе (A1–A2)"></textarea></label>
+  <label class="item"><span class="q">2) <b>B1.</b> Опишите свои последние выходные или поездку, которая вам запомнилась (5–7 предложений).</span><textarea data-q="2" data-label="Выходные или поездка (B1)"></textarea></label>
+  <label class="item"><span class="q">3) <b>B2–C1.</b> <span class="en">Some people think that everyone should learn English; others believe it is no longer necessary because of translation apps. What do you think, and why?</span> (80–120 слов)</span><textarea data-q="3" data-label="Мнение: нужно ли учить английский (B2–C1)" style="min-height:160px"></textarea></label>
+</section>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<section class="block" id="b8">
+<section class="task" data-task="20" data-title="Вопросы и заметки">
+  <h3>Вопросы и заметки (необязательно)</h3>
+  <label class="item"><span class="q">Что было самым трудным? Есть ли пожелания к курсу?</span><textarea data-q="1" data-label="Вопросы"></textarea></label>
+</section>
+</section>
+
+<h2 id="send">Отправка ответов</h2>
+<p>Нажмите кнопку — в буфер обмена скопируется текст с номером урока, датой, временем на странице и всеми ответами. Вставьте его в сообщение и отправьте. Пропущенные пункты так и останутся «(нет ответа)» — это нормально.</p>
+<button id="copyBtn" type="button">Скопировать ответы</button>
+<div id="copyMsg" role="status"></div>
+<textarea id="copyOut" readonly></textarea>
+<p class="muted" style="margin-top:24px">Ответы сохраняются в этом браузере автоматически <span class="saved" id="savedMark"></span>. <button class="secondary" id="resetBtn" type="button">Очистить ответы</button></p>
+
+</main>
+<script>
+(function () {
+  'use strict';
+  var LESSON = '00';
+  var TITLE = 'Тест уровня (A1–C1)';
+  var KEY = 'english-course:lesson-' + LESSON;
+
+  // ---------- генерация однотипных заданий ----------
+  function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function selectRow(n, labelHtml, label, opts) {
+    var o = '<option value="">— выберите —</option>' + opts.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('');
+    return '<label class="item"><span class="q">' + n + ') ' + labelHtml + '</span><select data-q="' + n + '" data-label="' + esc(label) + '">' + o + '</select></label>';
+  }
+  function inputRow(n, labelHtml, label, wide) {
+    return '<label class="item' + (wide ? '' : ' row') + '"><span class="q">' + n + ') ' + labelHtml + '</span><input type="text" data-q="' + n + '" data-label="' + esc(label) + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>';
+  }
+  // items: [labelHtml, label] или строка (тогда labelHtml = <span class="en">строка</span>)
+  function norm(it) { return typeof it === 'string' ? ['<span class="en">' + esc(it) + '</span>', it] : it; }
+  function fillInputs(id, items, wide, start) {
+    var box = document.getElementById(id);
+    items.forEach(function (it, i) { it = norm(it); box.appendChild(el(inputRow((start || 0) + i + 1, it[0], it[1], wide))); });
+  }
+  function fillSelects(id, items, opts, start) {
+    var box = document.getElementById(id);
+    items.forEach(function (it, i) { it = norm(it); box.appendChild(el(selectRow((start || 0) + i + 1, it[0], it[1], opts))); });
+  }
+  // английское слово + русский перевод: ['museum', 'музей'] → «museum (музей)»
+  function gl(p) { return ['<span class="en">' + esc(p[0]) + '</span> <span class="muted">(' + esc(p[1]) + ')</span>', p[0] + ' (' + p[1] + ')']; }
+  // английская фраза + русская подсказка в скобках
+  function hint(p) { return ['<span class="en">' + esc(p[0]) + '</span> <span class="muted">(' + esc(p[1]) + ')</span>', p[0] + ' (' + p[1] + ')']; }
+  // русская подпись без курсива
+  function ru(s) { return [esc(s), s]; }
+
+  // у каждого пункта свои варианты: [фраза, [варианты]]
+  function fillChoice(id, items, start) {
+    var box = document.getElementById(id);
+    items.forEach(function (it, i) { var p = norm(it[0]); box.appendChild(el(selectRow((start || 0) + i + 1, p[0], p[1], it[1]))); });
+  }
+  var TF = ['True (верно)', 'False (неверно)', 'Not stated (не сказано)'];
+
+  // Блок 1. A1
+  fillChoice('t2', [
+    ['My sister ___ a doctor.', ['am', 'is', 'are']],
+    ['___ you like coffee?', ['Are', 'Does', 'Do']],
+    ['There ___ two books on the table.', ['are', 'is', 'be']],
+    ['He ___ in a small flat.', ['live', 'lives', 'living']],
+    ['This is ___ umbrella.', ['a', 'an', '(ничего)']],
+    ['Where ___ your parents from?', ['is', 'do', 'are']],
+    ['She ___ eat meat. She is a vegetarian.', ['doesn\'t', 'don\'t', 'isn\'t']],
+    ['Can you help ___, please?', ['I', 'my', 'me']],
+    ['My birthday is ___ May.', ['on', 'in', 'at']],
+    ['Look! It ___.', ['rains', 'is raining', 'rain']]
+  ]);
+  fillInputs('t3', ['понедельник', 'дочь', 'кухня', 'дешёвый', 'голодный', 'сорок', 'погода', 'просыпаться'].map(ru));
+  fillInputs('t4', ['Мой брат живёт в Москве и работает в банке.', 'У тебя есть собака?', 'Сколько стоят эти яблоки?'].map(ru), true);
+
+  // Блок 2. A2
+  fillChoice('t5', [
+    ['Yesterday we ___ to the cinema.', ['go', 'have gone', 'went']],
+    ['___ you ever been to Spain?', ['Have', 'Did', 'Were']],
+    ['Tom is ___ than his brother.', ['tall', 'taller', 'more tall', 'the tallest']],
+    ['I ___ TV when the phone rang.', ['watched', 'am watching', 'was watching']],
+    ['Look at those clouds! It ___ rain.', ['is going to', 'goes to', 'will be']],
+    ['You ___ use your phone while driving. It\'s against the law.', ['don\'t have to', 'mustn\'t', 'needn\'t']],
+    ['There isn\'t ___ milk in the fridge.', ['some', 'many', 'any']],
+    ['How ___ money do you need?', ['many', 'much', 'lot']],
+    ['I\'ve lived here ___ 2019.', ['for', 'from', 'since', 'ago']],
+    ['If it rains tomorrow, we ___ at home.', ['will stay', 'would stay', 'stayed']]
+  ]);
+  fillChoice('t6', [
+    ['Can I ___ a photo of you?', ['make', 'do', 'take']],
+    ['Could you ___ me your pen for a minute?', ['lend', 'borrow', 'take']],
+    ['She ___ her homework every evening.', ['makes', 'does', 'takes']],
+    ['The film was so ___ that I fell asleep.', ['bored', 'boring', 'bore']],
+    ['I\'m looking ___ my keys. I can\'t find them anywhere.', ['at', 'after', 'for']],
+    ['It\'s dark in here. Can you turn ___ the light?', ['on', 'off', 'up']]
+  ]);
+  fillInputs('t7', [
+    ['<span class="muted">На русский:</span> <span class="en">I have never been to London, but I\'d like to go there one day.</span>', 'На русский: I have never been to London, but I\'d like to go there one day.'],
+    ['<span class="muted">На русский:</span> <span class="en">How long does it take you to get to work?</span>', 'На русский: How long does it take you to get to work?'],
+    ['<span class="muted">На английский:</span> Вчера я ходила в магазин и купила хлеб.', 'На английский: Вчера я ходила в магазин и купила хлеб.'],
+    ['<span class="muted">На английский:</span> Ты когда-нибудь была в Англии?', 'На английский: Ты когда-нибудь была в Англии?']
+  ], true);
+
+  // Блок 3. B1
+  fillChoice('t8', [
+    ['I ___ here for three years, and I still enjoy it.', ['work', 'am working', 'have been working', 'worked']],
+    ['If I ___ more free time, I would learn to play the guitar.', ['have', 'had', 'would have']],
+    ['This bridge ___ in 1890.', ['built', 'has built', 'was built']],
+    ['Can you tell me where ___?', ['is the station', 'the station is', 'does the station']],
+    ['This is the woman ___ car was stolen.', ['who', 'which', 'whose']],
+    ['By the time we arrived, the film ___.', ['had already started', 'already started', 'has already started']],
+    ['I\'d rather ___ at home tonight.', ['staying', 'stay', 'to stay']],
+    ['I stopped ___ two years ago and feel much better now.', ['to smoke', 'smoke', 'smoking']],
+    ['He ___ be at home; his car is outside.', ['must', 'can\'t', 'should']],
+    ['She isn\'t used to ___ up so early.', ['get', 'getting', 'got']]
+  ]);
+  fillChoice('t9', [
+    ['Could you ___ the children while I\'m out?', ['look for', 'look after', 'look up']],
+    ['I can\'t ___ with this noise any more!', ['put off', 'put on', 'put up']],
+    ['The meeting has been ___ until next Friday.', ['put off', 'called off', 'taken off']],
+    ['She has ___ a lot of progress this year.', ['done', 'got', 'made']],
+    ['I\'m very ___ in modern art.', ['interesting', 'interested', 'interest']],
+    ['Please ___ attention to the instructions.', ['pay', 'give', 'make']]
+  ]);
+  fillInputs('t10', [
+    ['<span class="muted">На русский:</span> <span class="en">She asked me whether I had finished the report.</span>', 'На русский: She asked me whether I had finished the report.'],
+    ['<span class="muted">На английский:</span> Если бы я знала его номер, я бы ему позвонила.', 'На английский: Если бы я знала его номер, я бы ему позвонила.'],
+    ['<span class="muted">На английский:</span> Этот дом построили сто лет назад.', 'На английский: Этот дом построили сто лет назад.'],
+    ['<span class="muted">На английский:</span> Я изучаю английский уже два года.', 'На английский: Я изучаю английский уже два года.']
+  ], true);
+
+  // Блок 4. B2
+  fillChoice('t11', [
+    ['You ___ have told me! I would have helped you.', ['must', 'should', 'can']],
+    ['If I hadn\'t missed the bus, I ___ late.', ['wouldn\'t be', 'won\'t be', 'wouldn\'t have been']],
+    ['I wish I ___ so much last night. I feel terrible.', ['hadn\'t eaten', 'didn\'t eat', 'wouldn\'t eat']],
+    ['He is said ___ very rich.', ['being', 'to be', 'that he is']],
+    ['___ the rain, we went for a walk.', ['Although', 'Despite', 'However']],
+    ['By this time next year, I ___ my degree.', ['will finish', 'finish', 'will have finished']],
+    ['I need to have my car ___.', ['repaired', 'to repair', 'repairing']],
+    ['The more you practise, ___ you get.', ['better', 'the better', 'the best']]
+  ]);
+  fillInputs('t12', [
+    'The ___ of the new hospital took two years. (CONSTRUCT)',
+    'She answered all the questions ___. (CONFIDENT)',
+    'It is ___ to drive without a licence. (LEGAL)',
+    'We were impressed by the ___ of the hotel staff. (KIND)',
+    'The instructions were so ___ that nobody understood them. (CONFUSE)',
+    'The lake is famous for its great ___. (DEEP)'
+  ], true);
+  fillInputs('t13', [
+    ['<span class="muted">На русский:</span> <span class="en">He can\'t have forgotten about the meeting. I reminded him this morning.</span>', 'На русский: He can\'t have forgotten about the meeting. I reminded him this morning.'],
+    ['<span class="muted">На английский:</span> Жаль, что я не поехала с вами в прошлом году.', 'На английский: Жаль, что я не поехала с вами в прошлом году.'],
+    ['<span class="muted">На английский:</span> Тебе следовало предупредить меня заранее.', 'На английский: Тебе следовало предупредить меня заранее.'],
+    ['<span class="muted">На английский:</span> Чем больше я читаю, тем лучше понимаю.', 'На английский: Чем больше я читаю, тем лучше понимаю.']
+  ], true);
+
+  // Блок 5. C1
+  fillChoice('t14', [
+    ['Hardly ___ the room when the phone rang.', ['I had entered', 'had I entered', 'did I enter']],
+    ['Not only ___ late, but he also forgot the tickets.', ['he was', 'he did', 'was he']],
+    ['___ about the problem, I would have called you.', ['Had I known', 'If I knew', 'Should I know']],
+    ['It is essential that every employee ___ informed immediately.', ['will be', 'be', 'being']],
+    ['___ the circumstances, I think you made the right decision.', ['Giving', 'Given', 'To give']],
+    ['I\'d sooner you ___ this to anyone.', ['didn\'t mention', 'don\'t mention', 'not mention']]
+  ]);
+  fillChoice('t15', [
+    ['The new law will ___ into force next month.', ['go', 'get', 'come']],
+    ['I\'m afraid your argument doesn\'t ___ water.', ['hold', 'keep', 'carry']],
+    ['It\'s hard to ___ a balance between work and family life.', ['beat', 'strike', 'knock']],
+    ['There is a ___ contrast between the rich and poor areas of the city.', ['sheer', 'stark', 'utter']]
+  ]);
+  fillInputs('t16', [
+    ['<span class="muted">На русский:</span> <span class="en">Little did she know that her life was about to change completely.</span>', 'На русский: Little did she know that her life was about to change completely.'],
+    ['<span class="muted">На английский:</span> Не успела я выйти из дома, как пошёл дождь.', 'На английский: Не успела я выйти из дома, как пошёл дождь.']
+  ], true);
+
+  // Блок 6. Чтение
+  fillChoice('t17', [
+    ['Emma is travelling alone.', TF],
+    ['The weather in Edinburgh has been bad.', TF],
+    ['The hotel is a long way from the castle.', TF],
+    ['Emma is going to stay in Glasgow for two days.', TF]
+  ]);
+  fillChoice('t18', [
+    ['According to the text, many people see sleep as…', ['a necessity', 'a luxury', 'a waste of time']],
+    ['Why is lack of sleep especially dangerous on the road?', ['Tired people drive faster.', 'People don\'t realise how badly affected they are.', 'Roads are darker at night.']]
+  ]);
+  fillInputs('t18', [
+    ru('Что значит фраза «underestimate how impaired they are»?'),
+    ru('Какие два совета дают эксперты?')
+  ], true, 2);
+
+  // ---------- хранение ----------
+  var state;
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+  state.answers = state.answers || {};
+  state.seconds = state.seconds || 0;
+  var storageOk = true;
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); storageOk = true; } catch (e) { storageOk = false; }
+  }
+  function fieldId(f) { return f.closest('[data-task]').getAttribute('data-task') + '.' + f.getAttribute('data-q'); }
+  var fields = Array.prototype.slice.call(document.querySelectorAll('[data-task] [data-q]'));
+  fields.forEach(function (f) {
+    var id = fieldId(f);
+    if (state.answers[id] != null) f.value = state.answers[id];
+    var h = function () {
+      state.answers[id] = f.value; save();
+      var m = document.getElementById('savedMark'); m.textContent = storageOk ? '✓ сохранено' : '⚠ не удалось сохранить (приватный режим?)';
+    };
+    f.addEventListener('input', h); f.addEventListener('change', h);
+  });
+
+  // ---------- таймер (только когда вкладка видима) ----------
+  var timeVal = document.getElementById('timeVal');
+  function fmt(s) {
+    s = Math.floor(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+    return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (ss < 10 ? '0' : '') + ss;
+  }
+  function fmtLong(s) {
+    s = Math.floor(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+    return (h ? h + ' ч ' : '') + m + ' мин ' + ss + ' с';
+  }
+  var last = Date.now();
+  function tick() {
+    var now = Date.now();
+    if (document.visibilityState === 'visible') {
+      var d = (now - last) / 1000;
+      if (d > 0 && d < 5) { state.seconds += d; save(); } // большие разрывы (сон устройства) не считаем
+    }
+    last = now;
+    timeVal.textContent = fmt(state.seconds);
+  }
+  document.addEventListener('visibilitychange', function () { last = Date.now(); if (document.visibilityState !== 'visible') save(); });
+  window.addEventListener('pagehide', save);
+  timeVal.textContent = fmt(state.seconds);
+  setInterval(tick, 1000);
+
+  // ---------- копирование ответов ----------
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function buildText() {
+    var d = new Date();
+    var lines = [
+      'Урок ' + LESSON + '. ' + TITLE,
+      'Дата: ' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes()),
+      'Время на странице: ' + fmtLong(state.seconds)
+    ];
+    Array.prototype.forEach.call(document.querySelectorAll('[data-task]'), function (sec) {
+      lines.push('');
+      lines.push('Задание ' + sec.getAttribute('data-task') + '. ' + sec.getAttribute('data-title'));
+      Array.prototype.forEach.call(sec.querySelectorAll('[data-q]'), function (f) {
+        var v = (f.value || '').trim();
+        lines.push(sec.getAttribute('data-task') + '.' + f.getAttribute('data-q') + ') ' + f.getAttribute('data-label') + ' — ' + (v ? v.replace(/\s*\n\s*/g, ' / ') : '(нет ответа)'));
+      });
+    });
+    return lines.join('\n');
+  }
+  var out = document.getElementById('copyOut'), msg = document.getElementById('copyMsg');
+  function fallback(text) {
+    out.style.display = 'block'; out.value = text;
+    out.focus(); out.select(); try { out.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (ok) { msg.className = 'ok'; msg.textContent = 'Скопировано ✓ Вставьте текст в сообщение.'; }
+    else { msg.className = ''; msg.textContent = 'Автоматически скопировать не получилось. Текст ниже выделен — скопируйте его вручную (долгое нажатие → «Копировать»).'; }
+  }
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    tick();
+    var text = buildText();
+    out.value = text;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        out.style.display = 'block';
+        msg.className = 'ok'; msg.textContent = 'Скопировано ✓ Вставьте текст в сообщение. Ниже — что именно скопировано.';
+      }, function () { fallback(text); });
+    } else { fallback(text); }
+  });
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    if (!confirm('Удалить все ответы этого урока? Время на странице сохранится.')) return;
+    state.answers = {}; save();
+    fields.forEach(function (f) { f.value = ''; });
+  });
+
+  // ---------- озвучка (Web Speech API, если есть) ----------
+  var synth = window.speechSynthesis;
+  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+    var n = document.getElementById('ttsNote'); if (n) n.style.display = 'none';
+    Array.prototype.forEach.call(document.querySelectorAll('.w'), function (w) { w.className = 'en'; });
+    return;
+  }
+  var voice = null;
+  function pickVoice() {
+    var vs = synth.getVoices() || [];
+    voice = vs.filter(function (v) { return /^en[-_]GB/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en[-_]US/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en/i.test(v.lang); })[0] || null;
+  }
+  pickVoice();
+  if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice); else synth.onvoiceschanged = pickVoice;
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('.w') : null;
+    if (!t) return;
+    e.preventDefault();
+    var u = new SpeechSynthesisUtterance(t.textContent.replace(/[—\/]/g, ', '));
+    u.lang = voice ? voice.lang.replace('_', '-') : 'en-GB'; u.rate = 0.8; if (voice) u.voice = voice;
+    synth.cancel(); synth.speak(u);
+  });
+})();
+</script>
+</body>
+</html>
