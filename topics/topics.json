@@ -11,8 +11,9 @@
     {
       "level": "A1",
       "topics": [
-        { "title": "Алфавит, названия букв, spelling (произнести слово по буквам)", "books": ["V"] },
-        { "title": "Личные местоимения; to be: am / is / are", "books": ["EG"], "log": ["00: 2/2 (выбор: My sister is, Where are your parents from; по словам ученицы, многое угадано)"] },
+        { "title": "Алфавит, названия букв, spelling (произнести слово по буквам)", "books": [], "status": "learning" },
+        { "title": "Чтение: основные правила (открытый и закрытый слог, sh, ch, th, ee, ea, oo)", "books": [] },
+        { "title": "Личные местоимения; to be: am / is / are", "books": ["EG"], "log": ["00: 2/2 (выбор: My sister is, Where are your parents from; по словам ученицы, многое угадано)"], "status": "learning" },
         { "title": "to be: отрицания, вопросы, краткие ответы (Yes, I am)", "books": ["EG"] },
         { "title": "Притяжательные my, your, his…; притяжательный падеж (Anna's)", "books": ["EG"] },
         { "title": "this / that / these / those", "books": ["EG"] },
@@ -43,7 +44,7 @@
         { "title": "Лексика: город и транспорт", "books": ["V"] },
         { "title": "Лексика: одежда и цвета", "books": ["V"] },
         { "title": "Лексика: страны, национальности, языки", "books": ["V"] },
-        { "title": "Функции: приветствие, знакомство, рассказ о себе", "books": ["V"] },
+        { "title": "Функции: приветствие, знакомство, рассказ о себе", "books": ["V"], "status": "learning" },
         { "title": "Функции: просьбы и предложения (Can I have…? Would you like…?)", "books": ["V"] }
       ]
     },
