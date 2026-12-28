@@ -37,38 +37,38 @@ PDF в репозиторий не кладём и не скачиваем. Ур
 | 00 | Тест уровня (A1–C1) | — | — |
 | 01 | Алфавит и spelling; приветствие и знакомство; личные местоимения, am / is / are (утверждение) | Unit 1 | Greetings and other useful phrases |
 | 02 | Чтение: гласные в открытом и закрытом слоге, сочетания sh, ch, th, ee, ea, oo; числа 0–20; to be: отрицание (I'm not, isn't, aren't) | Unit 1 | Numbers (числа 0–20) |
-| 03 | to be: вопросы и краткие ответы (Are you…? Yes, I am); страны, национальности, языки; Where are you from? | Unit 2 | Countries, languages and people |
-| 04 | a / an; множественное число (в т. ч. men, children); this / that / these / those; вещи вокруг | Units 63, 64, 72 | Everyday things |
-| 05 | Притяжательные my, your, his, her…; притяжательный падеж (Anna's); семья | Units 58, 62 | The family |
-| К01 | Контрольная: уроки 01–05 | — | — |
+| 03 | to be: вопросы и краткие ответы (Are you…? Yes, I am); страны, национальности, языки; Where are you from? Повторение: to be или глагол (I'm from / I live), he в письме, oo / ea | Unit 2 | Countries, languages and people |
+| 04 | a / an; множественное число (в т. ч. men, children); this / that / these / those; притяжательные my, your, his, her…; притяжательный падеж (Anna's); вещи вокруг и семья (уроки 04 и 05 прежнего плана объединены) | Units 63, 64, 72, 58, 62 | Everyday things; The family |
+| 05 | Числа 20–100, цены: How much is / are…?; который час | — | Numbers; Time |
+| К01 | Контрольная: уроки недели | — | — |
 
 ### Неделя 2 (04.01–10.01)
 
 | Урок | Тема | Грамматика (EG, 4th ed.) | Лексика и речь (V Elementary) |
 |---|---|---|---|
-| 06 | Числа 20–100, цены: How much is / are…?; который час | — | Numbers; Time |
-| 07 | have got / have: семья, вещи, внешность | Unit 9 | The family; Describing people |
-| 08 | there is / there are; дом и квартира; предлоги места in, on, under, next to | Units 35, 98, 101 | In the living room; In the kitchen |
-| 09 | Present Simple: I work, I live; распорядок дня (wake up, get up, have breakfast) | Unit 5 | Everyday verbs (have, go, get) |
-| 10 | Present Simple: he / she works (-s, -es); дни недели, время суток | Unit 5 | Time words: days, months and seasons |
-| К02 | Контрольная: уроки 06–10 | — | — |
+| 06 | have got / have: семья, вещи, внешность | Unit 9 | The family; Describing people |
+| 07 | there is / there are; дом и квартира; предлоги места in, on, under, next to | Units 35, 98, 101 | In the living room; In the kitchen |
+| 08 | Present Simple: I work, I live; распорядок дня (wake up, get up, have breakfast) | Unit 5 | Everyday verbs (have, go, get) |
+| 09 | Present Simple: he / she works (-s, -es); дни недели, время суток | Unit 5 | Time words: days, months and seasons |
+| 10 | Present Simple: отрицание (don't / doesn't) | Unit 6 | Jobs |
+| К02 | Контрольная: уроки недели | — | — |
 
 ### Неделя 3 (11.01–17.01)
 
 | Урок | Тема | Грамматика (EG, 4th ed.) | Лексика и речь (V Elementary) |
 |---|---|---|---|
-| 11 | Present Simple: отрицание (don't / doesn't) | Unit 6 | Jobs |
-| 12 | Present Simple: вопросы и краткие ответы (Do you…? Does she…?) | Unit 7 | Jobs; At school and university |
-| 13 | Вопросительные слова: what, who, where, when, how, how much / how many | Units 45, 46 | Communicating (вопросы в разговоре) |
-| 14 | Еда и напитки; some / any; в кафе: Can I have…? I'd like… | Units 74, 34 | Food and drink; Eating out |
-| 15 | can / can't: умения, просьбы | Unit 30 | Free time at home; Sport |
-| К03 | Контрольная: уроки 11–15 | — | — |
+| 11 | Present Simple: вопросы и краткие ответы (Do you…? Does she…?) | Unit 7 | Jobs; At school and university |
+| 12 | Вопросительные слова: what, who, where, when, how, how much / how many | Units 45, 46 | Communicating (вопросы в разговоре) |
+| 13 | Еда и напитки; some / any; в кафе: Can I have…? I'd like… | Units 74, 34 | Food and drink; Eating out |
+| 14 | can / can't: умения, просьбы | Unit 30 | Free time at home; Sport |
+| 15 | Наречия частоты (always, usually, never) и повторение Present Simple (взято из блока «A1, часть 2») | Unit — уточнить по оглавлению | Everyday verbs |
+| К03 | Контрольная: уроки недели | — | — |
 
 ### Дальше (по блокам, уточняется)
 
 | Блок | Примерно уроков | Темы | EG, 4th ed. | V Elementary |
 |---|---|---|---|---|
-| A1, часть 2 | 10–12 | наречия частоты; объектные местоимения; like / love / hate + -ing; Present Continuous, Present Simple или Continuous; повелительное наклонение, let's; предлоги времени at / on / in; прилагательные; and / but / or / so / because | 3, 4, 8, 57, 70, 92, 94, 95, 83, 108 | Clothes; Weather; In the town; Travelling; Shopping |
+| A1, часть 2 | 10–12 | объектные местоимения; like / love / hate + -ing; Present Continuous, Present Simple или Continuous; повелительное наклонение, let's; предлоги времени at / on / in; прилагательные; and / but / or / so / because | 3, 4, 8, 57, 70, 92, 94, 95, 83, 108 | Clothes; Weather; In the town; Travelling; Shopping |
 | A1, повторение | 2–3 | контрольные и повторение слабых мест; короткие тексты о себе и диалоги | — | Greetings; Feelings |
 | A2 | 35–40 | was / were; Past Simple (правильные и неправильные), отрицания и вопросы; Past Continuous; be going to, will; Present Perfect (ever / never, just / yet, for / since); сравнения; much / many, a little / a few; must / have to / should; первое условное; пассив (основы); фразовые глаголы | 10–14, 15–20, 24, 26–28, 31–33, 81–82, 85–88, 106–107, 110, 21 | Holidays; In a hotel; Health and illness; Shopping; Jobs |
 | B1 и дальше | — | по G (5th ed.) и V Pre-intermediate & Intermediate, когда дойдём | — | — |
@@ -80,3 +80,4 @@ PDF в репозиторий не кладём и не скачиваем. Ур
 - **2026-12-27, урок 00.** Курс запущен: опубликован тест уровня (A1–C1), карта тем A1–C2, план — черновой каркас по уровням.
 - **2026-12-27, после теста уровня.** Тест показал A0–A1 (A1 — 52 %, ниже порога 70 %), ученица просит начать с нуля. Каркас по уровням заменён таблицей уроков с A0: алфавит и чтение, знакомство, to be, затем A1 по EG. Выбраны издания книг. Темы, где в тесте были ошибки (окончание -s в Present Simple, does / doesn't, числа и цены, лексика: семья, еда, распорядок, погода, покупки, союз and), стоят в первых трёх неделях. A2–B1 из теста (Past Simple, Present Perfect, much / many, make / take) — в блоке A2. Опубликован урок 01.
 - **2026-12-28, после урока 01.** Урок 01 — 95 % (60/63) за 23 минуты вместо 45: урок оказался лёгким. Урок 02 оставлен по плану (правила чтения, числа 0–20, to be в отрицании), но сделан плотнее: 89 пунктов вместо 63, плюс блок повторения слабых мест урока 01 (he / hi, from / in, «нормально» — I'm OK, обращения). Если урок 02 тоже займёт меньше 30 минут при результате от 85 %, укрупнить следующие уроки (например, объединить 04 и 05).
+- **2026-12-28, после урока 02.** Урок 02 — 88 % (78/89) за 28 минут: выполнено условие «меньше 30 минут при результате от 85 %». Уроки 04 и 05 объединены в урок 04 (a / an, множественное число, this / that, притяжательные, семья), все следующие темы сдвинуты на урок раньше; освободившийся урок 15 — наречия частоты из блока «A1, часть 2». Урок 03 по плану, но плотнее (96 пунктов) и с большей долей своих фраз. В повторение добавлено: to be перед глаголом (*I'm live* → *I live*), *he* в письме (третья ошибка *hi*), чтение oo / ea, *years*, *busy*. Опубликован урок 03.
