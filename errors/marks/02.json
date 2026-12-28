@@ -1,0 +1,16 @@
+{
+  "_meta": {"correct": 78, "total": 89},
+  "3.3": {"s": "r", "fix": "[ʊ] краткое «у»", "note": "oo перед k читается коротко: book, look, cook, took"},
+  "3.7": {"s": "r", "fix": "[ʊ] краткое «у»", "note": "oo перед k читается коротко: book, look, cook, took"},
+  "3.8": {"s": "r", "fix": "[iː] долгое «и»", "note": "ea обычно [iː]: tea, sea, eat, meat; звука «у» в ea не бывает"},
+  "4.6": {"s": "r", "fix": "thirteen", "note": "th + ir, как в Thursday; опечатка в самом числе — ошибка"},
+  "5.4": {"s": "r", "fix": "seventeen", "note": "8 + 9 = 17; слово fifteen написано верно, но число другое"},
+  "7.2": {"s": "y", "fix": "She's not at work.", "note": "верно (She's not = She isn't); нет точки в конце"},
+  "7.3": {"s": "r", "fix": "We aren't ready.", "note": "предложение оборвано: без ready непонятно, чем «не являемся»"},
+  "7.6": {"s": "r", "fix": "You are not late.", "note": "aare → are: опечатка в самой проверяемой форме"},
+  "9.5": {"s": "r", "fix": "He's not fifteen, he's twelve.", "note": "он — he [hiː]; hi [haɪ] — привет"},
+  "13.2": {"s": "r", "fix": "eight", "note": "буквы E-I-G-H-T; слово записано по памяти, а не по продиктованным буквам"},
+  "14.3": {"s": "r", "fix": "He's in Moscow. He's twenty (years old).", "note": "в русской фразе нет «не» — not лишнее; «ему 20 лет» = He is twenty (не him); yers → years"},
+  "15.1": {"s": "r", "fix": "Hi, I'm Kate. I'm thirty years old. I'm from Russia, but I don't live in Russia. I live in Madrid, Spain. I'm not tired and I'm not busy. I'm fine.", "note": "am / is / are не ставится перед глаголом: I live (не I'm live), I don't live (не I'm not live). «Занята» — busy (occupied — «занято» о месте). yers → years. Хорошо: I'm thirty, I'm from Russia, but…, I'm not tired, I'm fine"},
+  "16.1": {"s": "i"}
+}

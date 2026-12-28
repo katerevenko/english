@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Тема: по системной настройке, кнопка ◐ запоминает выбор (общий ключ для всего сайта). */
+(function () {
+  var d = document.documentElement, K = 'english-course:theme', mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null, mem = null;
+  function saved() { if (mem) return mem; try { return localStorage.getItem(K); } catch (e) { return null; } }
+  function apply() { var t = saved(); d.classList.toggle('dark', t ? t === 'dark' : !!(mq && mq.matches)); }
+  apply();
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply); }
+  window.englishTheme = { toggle: function () { mem = d.classList.contains('dark') ? 'light' : 'dark'; try { localStorage.setItem(K, mem); } catch (e) {} apply(); } };
+})();
+</script>
+<title>Разбор ошибок: урок 02</title>
+<style>
+  :root { --fg:#1d1d1f; --bg:#fff; --muted:#6b6b70; --line:#dedee3; --card:#fafafa; --accent:#b3261e;
+          --g-bg:#e4f5e8; --g-bd:#2e9e50; --y-bg:#fff6d6; --y-bd:#d9a400; --r-bg:#fde7e5; --r-bd:#d33a2f; --i-bg:#f0f0f3; --i-bd:#9a9aa3; }
+  html { color-scheme: light; }
+  html.dark { color-scheme: dark; --fg:#e6e6ea; --bg:#121214; --muted:#a0a0a8; --line:#34343b; --card:#1b1b1f; --accent:#ee6b62;
+          --g-bg:#16301e; --g-bd:#3fae63; --y-bg:#363012; --y-bd:#d9b11e; --r-bg:#3a1c1a; --r-bd:#e5584d; --i-bg:#222226; --i-bd:#6c6c75; }
+  body { margin:0; font:17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color:var(--fg); background:var(--bg); }
+  #bar { position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center; padding:8px 14px; background:var(--bg); border-bottom:1px solid var(--line); font-size:15px; }
+  #bar a { color:inherit; }
+  #themeBtn { font:inherit; font-size:15px; line-height:1; padding:4px 9px; margin-left:10px; background:transparent; color:var(--fg); border:1px solid var(--line); border-radius:8px; cursor:pointer; }
+  main { max-width:760px; margin:0 auto; padding:12px 14px 60px; }
+  h1 { font-size:1.4em; margin:10px 0 4px; }
+  h2 { font-size:1.12em; margin:26px 0 8px; display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+  .score { font-size:.85em; font-weight:400; color:var(--muted); white-space:nowrap; }
+  .muted { color:var(--muted); font-size:.92em; }
+  .sum { border:1px solid var(--line); background:var(--card); border-radius:12px; padding:12px 14px; margin:12px 0; }
+  .big { font-size:1.7em; font-weight:700; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .chip { padding:2px 10px; border-radius:999px; border:1px solid; font-size:.9em; }
+  .chip.g { background:var(--g-bg); border-color:var(--g-bd); } .chip.y { background:var(--y-bg); border-color:var(--y-bd); } .chip.r { background:var(--r-bg); border-color:var(--r-bd); }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0; }
+  .filters button { font:inherit; font-size:15px; padding:5px 12px; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--fg); cursor:pointer; }
+  .filters button.on { background:var(--fg); color:var(--bg); }
+  .row { display:flex; gap:10px; border-left:6px solid; border-radius:8px; padding:8px 10px; margin:7px 0; }
+  .row.g { background:var(--g-bg); border-color:var(--g-bd); } .row.y { background:var(--y-bg); border-color:var(--y-bd); }
+  .row.r { background:var(--r-bg); border-color:var(--r-bd); } .row.i { background:var(--i-bg); border-color:var(--i-bd); }
+  .n { flex:none; width:2.6em; font-weight:700; color:var(--muted); font-size:.9em; padding-top:2px; }
+  .body { flex:1; min-width:0; overflow-wrap:anywhere; }
+  .q { color:var(--muted); font-size:.92em; }
+  .a, .fix { margin-top:2px; }
+  .lbl { font-size:.8em; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); margin-right:4px; }
+  .mark { font-weight:700; margin-right:4px; }
+  .g .mark { color:var(--g-bd); } .y .mark { color:var(--y-bd); } .r .mark { color:var(--r-bd); }
+  .fix b { font-weight:600; }
+  .note { margin-top:3px; font-size:.9em; color:var(--muted); }
+  .none { font-style:italic; color:var(--muted); }
+  body.f-err .row.g, body.f-err .row.i { display:none; }
+  body.f-red .row.g, body.f-red .row.y, body.f-red .row.i { display:none; }
+  .foot { margin-top:30px; font-size:.85em; color:var(--muted); }
+</style>
+</head>
+<body>
+<div id="bar"><span><a href="../../">← все уроки</a></span><span><a href="../../lessons/02/">страница урока</a><button id="themeBtn" type="button" onclick="englishTheme.toggle()" aria-label="Светлая или тёмная тема">◐</button></span></div>
+<main>
+  <h1>Разбор ошибок: урок 02</h1>
+  <div class="muted">Правила чтения, числа 0–20, I'm not / isn't / aren't. Пройден 28.12.2026, 17:02, время на странице: 28 мин 25 с.</div>
+  <div class="sum">
+    <div class="big">Верно 78 из 89 — 88 %</div>
+    <div class="chips"><span class="chip g">✓ верно: 77</span><span class="chip y">≈ почти верно: 1</span><span class="chip r">✗ неверно: 11</span></div>
+    <div class="muted" style="margin-top:8px">Итог — по разбору урока: мелочи вне предмета задания (опечатка в слове, которое не проверялось, заглавная буква, пунктуация, вид апострофа) процент не снижают, поэтому такие пункты жёлтые и засчитаны. Красные — ошибки.</div>
+    <div class="filters" role="group" aria-label="Фильтр"><button type="button" class="on" data-f="">Все пункты</button><button type="button" data-f="f-err">Только ошибки и неточности</button><button type="button" data-f="f-red">Только неверные</button></div>
+  </div>
+<section class="task"><h2><span>Задание 1. Открытый или закрытый слог</span><span class="score">верно 10 из 10</span></h2><div class="row g" data-s="g"><div class="n">1.1</div><div class="body"><div class="q">five (пять), буква i</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>как в алфавите</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.2</div><div class="body"><div class="q">ten (десять), буква e</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>коротко</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.3</div><div class="body"><div class="q">lake (озеро), буква a</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>как в алфавите</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.4</div><div class="body"><div class="q">box (коробка), буква o</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>коротко</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.5</div><div class="body"><div class="q">nose (нос), буква o</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>как в алфавите</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.6</div><div class="body"><div class="q">cute (милый), буква u</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>как в алфавите</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.7</div><div class="body"><div class="q">fun (веселье), буква u</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>коротко</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.8</div><div class="body"><div class="q">hat (шляпа), буква a</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>коротко</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.9</div><div class="body"><div class="q">rice (рис), буква i</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>как в алфавите</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.10</div><div class="body"><div class="q">desk (письменный стол), буква e</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>коротко</div></div></div></section>
+<section class="task"><h2><span>Задание 2. sh, ch или th</span><span class="score">верно 8 из 8</span></h2><div class="row g" data-s="g"><div class="n">2.1</div><div class="body"><div class="q">___oe [ʃuː] (туфля)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>sh</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.2</div><div class="body"><div class="q">eese [tʃiːz] (сыр)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>ch</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.3</div><div class="body"><div class="q">ursday [ˈθɜːzdeɪ] (четверг)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>th</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.4</div><div class="body"><div class="q">wa [wɒʃ] (мыть)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>sh</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.5</div><div class="body"><div class="q">tea [tiːtʃ] (учить, преподавать)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>ch</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.6</div><div class="body"><div class="q">bro___er [ˈbrʌðə] (брат)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>th</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.7</div><div class="body"><div class="q">___ip [ʃɪp] (корабль)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>sh</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.8</div><div class="body"><div class="q">___icken [ˈtʃɪkɪn] (курица)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>ch</div></div></div></section>
+<section class="task"><h2><span>Задание 3. ee, ea, oo: какой звук</span><span class="score">верно 5 из 8</span></h2><div class="row g" data-s="g"><div class="n">3.1</div><div class="body"><div class="q">feet (ступни, ноги)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[iː] долгое «и»</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.2</div><div class="body"><div class="q">school (школа)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[uː] долгое «у»</div></div></div>
+<div class="row r" data-s="r"><div class="n">3.3</div><div class="body"><div class="q">cook (готовить)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>[uː] долгое «у»</div><div class="fix"><span class="lbl">Верно</span><b>[ʊ] краткое «у»</b></div><div class="note">oo перед k читается коротко: book, look, cook, took</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.4</div><div class="body"><div class="q">sea (море)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[iː] долгое «и»</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.5</div><div class="body"><div class="q">week (неделя)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[iː] долгое «и»</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.6</div><div class="body"><div class="q">spoon (ложка)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[uː] долгое «у»</div></div></div>
+<div class="row r" data-s="r"><div class="n">3.7</div><div class="body"><div class="q">took (взял)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>[uː] долгое «у»</div><div class="fix"><span class="lbl">Верно</span><b>[ʊ] краткое «у»</b></div><div class="note">oo перед k читается коротко: book, look, cook, took</div></div></div>
+<div class="row r" data-s="r"><div class="n">3.8</div><div class="body"><div class="q">meat (мясо)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>[ʊ] краткое «у»</div><div class="fix"><span class="lbl">Верно</span><b>[iː] долгое «и»</b></div><div class="note">ea обычно [iː]: tea, sea, eat, meat; звука «у» в ea не бывает</div></div></div></section>
+<section class="task"><h2><span>Задание 4. Число словом</span><span class="score">верно 7 из 8</span></h2><div class="row g" data-s="g"><div class="n">4.1</div><div class="body"><div class="q">7</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>seven</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.2</div><div class="body"><div class="q">12</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>twelve</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.3</div><div class="body"><div class="q">15</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>fifteen</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.4</div><div class="body"><div class="q">8</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>eight</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.5</div><div class="body"><div class="q">11</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>eleven</div></div></div>
+<div class="row r" data-s="r"><div class="n">4.6</div><div class="body"><div class="q">13</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>trirteen</div><div class="fix"><span class="lbl">Верно</span><b>thirteen</b></div><div class="note">th + ir, как в Thursday; опечатка в самом числе — ошибка</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.7</div><div class="body"><div class="q">20</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>twenty</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.8</div><div class="body"><div class="q">18</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>eighteen</div></div></div></section>
+<section class="task"><h2><span>Задание 5. Посчитайте по-английски</span><span class="score">верно 5 из 6</span></h2><div class="row g" data-s="g"><div class="n">5.1</div><div class="body"><div class="q">two plus four</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>six</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.2</div><div class="body"><div class="q">ten plus nine</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>nineteen</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.3</div><div class="body"><div class="q">twenty minus six</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>fourteen</div></div></div>
+<div class="row r" data-s="r"><div class="n">5.4</div><div class="body"><div class="q">eight plus nine</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>fifteen</div><div class="fix"><span class="lbl">Верно</span><b>seventeen</b></div><div class="note">8 + 9 = 17; слово fifteen написано верно, но число другое</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.5</div><div class="body"><div class="q">five plus five</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>ten</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.6</div><div class="body"><div class="q">twelve minus twelve</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>zero</div></div></div></section>
+<section class="task"><h2><span>Задание 6. Номер телефона</span><span class="score">верно 3 из 3</span></h2><div class="row g" data-s="g"><div class="n">6.1</div><div class="body"><div class="q">oh, seven, double one, four, nine</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>071149</div></div></div>
+<div class="row g" data-s="g"><div class="n">6.2</div><div class="body"><div class="q">nine, double three, oh, six, two</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>933062</div></div></div>
+<div class="row g" data-s="g"><div class="n">6.3</div><div class="body"><div class="q">five, eight, two, double oh, seven</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>582007</div></div></div></section>
+<section class="task"><h2><span>Задание 7. Сделайте отрицание</span><span class="score">верно 6 из 8</span></h2><div class="row g" data-s="g"><div class="n">7.1</div><div class="body"><div class="q">I'm hungry.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>I'm not hungry.</div></div></div>
+<div class="row y" data-s="y"><div class="n">7.2</div><div class="body"><div class="q">She's at work.</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>She's not at work</div><div class="fix"><span class="lbl">Верно</span><b>She's not at work.</b></div><div class="note">верно (She's not = She isn't); нет точки в конце</div></div></div>
+<div class="row r" data-s="r"><div class="n">7.3</div><div class="body"><div class="q">We are ready.</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>We aren't</div><div class="fix"><span class="lbl">Верно</span><b>We aren't ready.</b></div><div class="note">предложение оборвано: без ready непонятно, чем «не являемся»</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.4</div><div class="body"><div class="q">It's hot today.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>It is not hot today.</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.5</div><div class="body"><div class="q">They're from Moscow.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>They aren't from Moscow.</div></div></div>
+<div class="row r" data-s="r"><div class="n">7.6</div><div class="body"><div class="q">You are late.</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>You aare not late.</div><div class="fix"><span class="lbl">Верно</span><b>You are not late.</b></div><div class="note">aare → are: опечатка в самой проверяемой форме</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.7</div><div class="body"><div class="q">Tom is married.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Tom's not married.</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.8</div><div class="body"><div class="q">My phone is new.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>My phone is not new.</div></div></div></section>
+<section class="task"><h2><span>Задание 8. 'm not, isn't или aren't</span><span class="score">верно 8 из 8</span></h2><div class="row g" data-s="g"><div class="n">8.1</div><div class="body"><div class="q">I ___ from London.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>'m not</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.2</div><div class="body"><div class="q">Anna ___ at home.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>isn't</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.3</div><div class="body"><div class="q">My friends ___ here.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>aren't</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.4</div><div class="body"><div class="q">London ___ hot today.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>isn't</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.5</div><div class="body"><div class="q">We ___ tired.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>aren't</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.6</div><div class="body"><div class="q">He ___ hungry.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>isn't</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.7</div><div class="body"><div class="q">You ___ at work today.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>aren't</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.8</div><div class="body"><div class="q">I ___ married.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>'m not</div></div></div></section>
+<section class="task"><h2><span>Задание 9. Перевод на английский</span><span class="score">верно 5 из 6</span></h2><div class="row g" data-s="g"><div class="n">9.1</div><div class="body"><div class="q">Я не устала.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>I'm not tired.</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.2</div><div class="body"><div class="q">Она не из России.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>She's not from Russia.</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.3</div><div class="body"><div class="q">Мы не на работе, мы дома.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>We aren't at work, we are at home.</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.4</div><div class="body"><div class="q">Не холодно.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>It isn't cold.</div></div></div>
+<div class="row r" data-s="r"><div class="n">9.5</div><div class="body"><div class="q">Ему не пятнадцать лет, ему двенадцать.</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>He's not fifteen, hi's twelve.</div><div class="fix"><span class="lbl">Верно</span><b>He's not fifteen, he's twelve.</b></div><div class="note">он — he [hiː]; hi [haɪ] — привет</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.6</div><div class="body"><div class="q">Его зовут не Том.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>His name isn't Tom.</div></div></div></section>
+<section class="task"><h2><span>Задание 10. Перевод на русский</span><span class="score">верно 3 из 3</span></h2><div class="row g" data-s="g"><div class="n">10.1</div><div class="body"><div class="q">We aren't hungry, thanks.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Мы не голодны, спасибо.</div></div></div>
+<div class="row g" data-s="g"><div class="n">10.2</div><div class="body"><div class="q">Anna isn't at home. She's at work.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Анна не дома. Она на работе.</div></div></div>
+<div class="row g" data-s="g"><div class="n">10.3</div><div class="body"><div class="q">They aren't ready.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Они не готовы.</div></div></div></section>
+<section class="task"><h2><span>Задание 11. He или Hi</span><span class="score">верно 6 из 6</span></h2><div class="row g" data-s="g"><div class="n">11.1</div><div class="body"><div class="q">___, Anna! How are you?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Hi</div></div></div>
+<div class="row g" data-s="g"><div class="n">11.2</div><div class="body"><div class="q">This is Tom. ___ is my friend.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>He</div></div></div>
+<div class="row g" data-s="g"><div class="n">11.3</div><div class="body"><div class="q">___ is twelve.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>He</div></div></div>
+<div class="row g" data-s="g"><div class="n">11.4</div><div class="body"><div class="q">___! My name is Kate.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Hi</div></div></div>
+<div class="row g" data-s="g"><div class="n">11.5</div><div class="body"><div class="q">Where is Tom? ___ is at work.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>He</div></div></div>
+<div class="row g" data-s="g"><div class="n">11.6</div><div class="body"><div class="q">___ is from London.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>He</div></div></div></section>
+<section class="task"><h2><span>Задание 12. from или in</span><span class="score">верно 6 из 6</span></h2><div class="row g" data-s="g"><div class="n">12.1</div><div class="body"><div class="q">I'm ___ Kazan. (Я из Казани.)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>from</div></div></div>
+<div class="row g" data-s="g"><div class="n">12.2</div><div class="body"><div class="q">Anna is ___ Madrid now. (Анна сейчас в Мадриде.)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>in</div></div></div>
+<div class="row g" data-s="g"><div class="n">12.3</div><div class="body"><div class="q">We're ___ Spain now. (Мы сейчас в Испании.)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>in</div></div></div>
+<div class="row g" data-s="g"><div class="n">12.4</div><div class="body"><div class="q">Tom isn't ___ London. (Том не из Лондона.)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>from</div></div></div>
+<div class="row g" data-s="g"><div class="n">12.5</div><div class="body"><div class="q">My friends are ___ Moscow. (Мои друзья в Москве.)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>in</div></div></div>
+<div class="row g" data-s="g"><div class="n">12.6</div><div class="body"><div class="q">Where are you ___? (Откуда ты?)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>from</div></div></div></section>
+<section class="task"><h2><span>Задание 13. Слово по буквам</span><span class="score">верно 3 из 4</span></h2><div class="row g" data-s="g"><div class="n">13.1</div><div class="body"><div class="q">эл, оу, эн, ди, оу, эн</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>London</div></div></div>
+<div class="row r" data-s="r"><div class="n">13.2</div><div class="body"><div class="q">и, ай, джи, эйч, ти</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>Eaght</div><div class="fix"><span class="lbl">Верно</span><b>eight</b></div><div class="note">буквы E-I-G-H-T; слово записано по памяти, а не по продиктованным буквам</div></div></div>
+<div class="row g" data-s="g"><div class="n">13.3</div><div class="body"><div class="q">ти, дабл-ю, и, эл, ви, и</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Twelve</div></div></div>
+<div class="row g" data-s="g"><div class="n">13.4</div><div class="body"><div class="q">пи, эйч, оу, эн, и</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Phone</div></div></div></section>
+<section class="task"><h2><span>Задание 14. Перевод фраз</span><span class="score">верно 3 из 4</span></h2><div class="row g" data-s="g"><div class="n">14.1</div><div class="body"><div class="q">Неплохо, спасибо. А у тебя?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Not bad, thank you. And you?</div></div></div>
+<div class="row g" data-s="g"><div class="n">14.2</div><div class="body"><div class="q">Я не из Испании, я из России.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>I'm not from Spain, I'm from Russia.</div></div></div>
+<div class="row r" data-s="r"><div class="n">14.3</div><div class="body"><div class="q">Он в Москве, ему двадцать лет.</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>He is not in Moscow, him twenty yers old.</div><div class="fix"><span class="lbl">Верно</span><b>He's in Moscow. He's twenty (years old).</b></div><div class="note">в русской фразе нет «не» — not лишнее; «ему 20 лет» = He is twenty (не him); yers → years</div></div></div>
+<div class="row g" data-s="g"><div class="n">14.4</div><div class="body"><div class="q">Приятно познакомиться, Анна. Я Кейт.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Nice to meet you, Anna. I am Kate.</div></div></div></section>
+<section class="task"><h2><span>Задание 15. О себе</span><span class="score">верно 0 из 1</span></h2><div class="row r" data-s="r"><div class="n">15.1</div><div class="body"><div class="q">О себе</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>Hi, I'm Kate. I'm thirty yers old. I'm from Russia, but I'm not live in Russia. I'm live in Madrid, Spain. I'm not tired and I'm not occupied. I'm fine.</div><div class="fix"><span class="lbl">Верно</span><b>Hi, I'm Kate. I'm thirty years old. I'm from Russia, but I don't live in Russia. I live in Madrid, Spain. I'm not tired and I'm not busy. I'm fine.</b></div><div class="note">am / is / are не ставится перед глаголом: I live (не I'm live), I don't live (не I'm not live). «Занята» — busy (occupied — «занято» о месте). yers → years. Хорошо: I'm thirty, I'm from Russia, but…, I'm not tired, I'm fine</div></div></div></section>
+<section class="task"><h2><span>Задание 16. Вопросы и заметки</span></h2><div class="row i" data-s="i"><div class="n">16.1</div><div class="body"><div class="q">Вопросы</div><div class="a"><span class="mark">•</span><span class="lbl">Ответ</span>Я специально писала по разному, чтобы привыкать к разным вариантом и сокращенному ‘s и полному is.</div></div></div></section>
+  <p class="foot">Ответы — ровно как присланы; «Верно» — правильный вариант для жёлтых и красных пунктов.</p>
+</main>
+<script>
+  Array.prototype.forEach.call(document.querySelectorAll('.filters button'), function (b) {
+    b.addEventListener('click', function () {
+      document.body.className = b.getAttribute('data-f');
+      Array.prototype.forEach.call(document.querySelectorAll('.filters button'), function (x) { x.classList.toggle('on', x === b); });
+    });
+  });
+</script>
+</body>
+</html>
