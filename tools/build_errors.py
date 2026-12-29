@@ -130,7 +130,8 @@ def render(key, root=ROOT):
     doubts, multi = [], []
     out_tasks = []
     for t in tasks:
-        info_task = bool(re.match(r"вопросы\b", t["title"].lower()))
+        # «Вопросы и заметки», «Вопросы о себе» — без оценки; «Вопросы: перевод…» — обычное задание
+        info_task = bool(re.match(r"вопросы(\s+(и\s+заметки|о\s+себе))?$", t["title"].lower()))
         rows, tc = [], {"g": 0, "y": 0, "r": 0}
         for it in t["items"]:
             mk = marks.get(it["k"], {})
