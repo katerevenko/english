@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 04. a / an, множественное число, this / that, my / your, семья</title>
+<script>
+/* Тема: по системной настройке, кнопка ◐ запоминает выбор (общий ключ для всего сайта). */
+(function () {
+  var d = document.documentElement, K = 'english-course:theme', mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null, mem = null;
+  function saved() { if (mem) return mem; try { return localStorage.getItem(K); } catch (e) { return null; } }
+  function apply() { var t = saved(); d.classList.toggle('dark', t ? t === 'dark' : !!(mq && mq.matches)); }
+  apply();
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply); }
+  window.englishTheme = { toggle: function () { mem = d.classList.contains('dark') ? 'light' : 'dark'; try { localStorage.setItem(K, mem); } catch (e) {} apply(); } };
+})();
+</script>
+<style>
+  :root { --fg:#1d1d1f; --muted:#6b6b70; --bg:#fff; --soft:#f4f4f6; --line:#dedee3; --accent:#b3261e; --ok:#1b7f3b; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+  body { margin:0; font:17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 12px 16px 80px; }
+  h1 { font-size: 1.45em; line-height:1.25; margin: 8px 0 4px; }
+  h2 { font-size: 1.2em; margin: 32px 0 8px; padding-top: 8px; border-top: 2px solid var(--line); }
+  h3 { font-size: 1.05em; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .muted { color: var(--muted); font-size: .92em; }
+  .en { font-style: italic; }
+  .w { font-style: italic; text-decoration: underline dotted #999; text-underline-offset: 3px; cursor: pointer; }
+  .w:active { background: #ffe9a8; }
+  .box { background: var(--soft); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+  .nb { border-left: 4px solid var(--accent); }
+  .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0; }
+  table { border-collapse: collapse; font-size: .93em; min-width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; text-align: left; }
+  th { background: var(--soft); }
+  td.l { font-weight: 700; white-space: nowrap; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 3px 0; }
+  .plan li { margin: 2px 0; }
+  .bad { color: var(--accent); text-decoration: line-through; }
+  .good { color: var(--ok); font-weight: 700; }
+  .sample { background: #eef6ee; border-radius: 8px; padding: 6px 10px; margin: 6px 0; font-size: .95em; }
+  .block { scroll-margin-top: 44px; }
+  .block > h2 { border-top: 0; margin-top: 40px; padding: 8px 12px; border-radius: 10px; background: var(--soft); border-left: 5px solid var(--accent); }
+  .block > h2 small { display: block; font-size: .7em; font-weight: 400; color: var(--muted); }
+  .totop { display: block; text-align: right; font-size: .85em; margin-top: 4px; }
+  .task { background: #fafafa; border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px 14px; margin: 18px 0; }
+  .task h3 { margin-top: 12px; }
+  .item { display: block; margin: 10px 0; }
+  .item .q { display: block; margin-bottom: 3px; }
+  input[type=text], textarea, select { width: 100%; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid #c8c8ce; border-radius: 8px; background: #fff; color: var(--fg); }
+  textarea { min-height: 70px; resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid #8ab4f8; border-color: #8ab4f8; }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .row .q { flex: 0 0 auto; min-width: 7.5em; margin: 0; }
+  .row input, .row select { flex: 1 1 auto; }
+  #timer { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.95); border-bottom: 1px solid var(--line); padding: 6px 16px; font-size: .9em; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+  #timer b { color: var(--fg); font-variant-numeric: tabular-nums; }
+  button { font: inherit; font-size: 17px; padding: 12px 18px; border-radius: 10px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+  button.secondary { background: var(--soft); color: var(--fg); border: 1px solid var(--line); font-size: 15px; padding: 8px 12px; }
+  #themeBtn { font-size: 15px; line-height: 1; padding: 4px 9px; margin-left: 10px; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 8px; }
+  #copyOut { margin-top: 12px; min-height: 220px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; display: none; }
+  #copyMsg { margin-top: 8px; font-weight: 600; }
+  #copyMsg.ok { color: var(--ok); }
+  .saved { color: var(--ok); font-size: .85em; }
+  a { color: #1a56c4; }
+  .pct td.n, .pct th.n { text-align: right; white-space: nowrap; }
+  .lo { color: var(--accent); font-weight: 700; }
+  .hi { color: var(--ok); font-weight: 700; }
+  @media (max-width: 420px) { .row { display: block; } .row .q { margin-bottom: 3px; } }
+  /* ---------- тёмная тема ---------- */
+  html.dark { color-scheme: dark; --fg:#e6e6ea; --muted:#a0a0a8; --bg:#121214; --soft:#1f1f24; --line:#34343b; --accent:#ee6b62; --ok:#5cc878; }
+  html.dark .w { text-decoration-color: #777; }
+  html.dark .w:active { background: #5c4a12; }
+  html.dark .sample { background: #17311f; }
+  html.dark .task { background: #18181c; }
+  html.dark input[type=text], html.dark textarea, html.dark select { background: #1c1c21; border-color: #3d3d45; color: var(--fg); }
+  html.dark #timer { background: rgba(18,18,20,.95); }
+  html.dark button { background: #c8443c; }
+  html.dark button.secondary { background: var(--soft); color: var(--fg); }
+  html.dark #themeBtn { background: transparent; }
+  html.dark a { color: #8ab4f8; }
+</style>
+</head>
+<body>
+<div id="timer"><span><a href="../../">← все уроки</a></span><span>⏱ <b id="timeVal">0:00</b><button id="themeBtn" type="button" onclick="englishTheme.toggle()" aria-label="Светлая или тёмная тема">◐</button></span></div>
+<main>
+<h1 id="top">Урок 04. a / an, множественное число, this / that, my / your, семья</h1>
+<p class="muted">Источники: Murphy, <i>Essential Grammar in Use</i>, 4th ed., Units 63 (a / an), 64 (множественное число), 72 (this / that / these / those), 58 (my / your / his / her…), 62 (-'s: Anna's brother); <i>English Vocabulary in Use Elementary</i>, 3rd ed., Units «Everyday things» и «The family». Упражнения адаптированы.</p>
+
+<div class="box">
+  <b>План (~45 минут)</b>
+  <ol class="plan">
+    <li><a href="#b0">Разбор урока 03</a>: ~5 мин.</li>
+    <li><a href="#b1">Блок 1. a / an и множественное число: вещи вокруг</a>, задания 1–3, ~11 мин.</li>
+    <li><a href="#b2">Блок 2. this / that / these / those</a>, задания 4–6, ~8 мин.</li>
+    <li><a href="#b3">Блок 3. my, your, his, her… и Anna's: семья</a>, задания 7–10, ~11 мин.</li>
+    <li><a href="#b4">Блок 4. Повторение: национальности, краткие ответы, to be, oo</a>, задания 11–15, ~10 мин.</li>
+    <li><a href="#send">Отправка ответов</a>.</li>
+  </ol>
+  <p class="muted">Новых тем сегодня четыре, но все короткие. Заданий чуть меньше, чем в уроке 03, и больше своих фраз в повторении. У каждого задания есть <b>образец</b> (зелёная плашка). Ответы сохраняются сами. Не знаете ответа — оставьте поле пустым.</p>
+  <p class="muted" id="ttsNote">На подчёркнутое пунктиром английское слово можно нажать, и браузер его произнесёт.</p>
+</div>
+
+<!-- ================= РАЗБОР УРОКА 03 ================= -->
+<section class="block" id="b0">
+<h2>Разбор урока 03 <small>итоги · без заданий</small></h2>
+<p><b>74 из 96 — 77 %</b>, за 46 минут — ровно по плану. Вопрос из утверждения, порядок слов в вопросе, выбор «am / is / are или ничего» и выбор страны или национальности — без единой ошибки. Ошибки почти все в своих фразах: в переводе и в рассказе.</p>
+<div class="tablewrap">
+<table class="pct">
+  <tr><th>Задание</th><th class="n">Верно</th><th class="n">%</th></tr>
+  <tr><td>1. Сделайте вопрос</td><td class="n">8 из 8</td><td class="n hi">100 %</td></tr>
+  <tr><td>2. Краткий ответ</td><td class="n">7 из 10</td><td class="n lo">70 %</td></tr>
+  <tr><td>3. Порядок слов в вопросе</td><td class="n">6 из 6</td><td class="n hi">100 %</td></tr>
+  <tr><td>4. Вопросы: перевод</td><td class="n">6 из 8</td><td class="n lo">75 %</td></tr>
+  <tr><td>5. Национальность или язык</td><td class="n">7 из 10</td><td class="n lo">70 %</td></tr>
+  <tr><td>6. Страна или национальность</td><td class="n">8 из 8</td><td class="n hi">100 %</td></tr>
+  <tr><td>7. Перевод на английский</td><td class="n">1 из 6</td><td class="n lo">17 %</td></tr>
+  <tr><td>8. am, is, are или ничего</td><td class="n">10 из 10</td><td class="n hi">100 %</td></tr>
+  <tr><td>9. Перевод: он, она, возраст</td><td class="n">7 из 8</td><td class="n">88 %</td></tr>
+  <tr><td>10. oo, ea, ee: какой звук</td><td class="n">5 из 8</td><td class="n lo">63 %</td></tr>
+  <tr><td>11. Ответьте о себе</td><td class="n">5 из 7</td><td class="n lo">71 %</td></tr>
+  <tr><td>12. Вопрос к ответу</td><td class="n">4 из 6</td><td class="n lo">67 %</td></tr>
+  <tr><td>13. О друге</td><td class="n">0 из 1</td><td class="n lo">0 %</td></tr>
+  <tr><th>Всего</th><th class="n">74 из 96</th><th class="n">77 %</th></tr>
+</table>
+</div>
+<p class="muted">По блокам: вопросы — 27 из 32 (84 %), страны и национальности — 16 из 24 (67 %), повторение — 22 из 26 (85 %), разговор — 9 из 14 (64 %).</p>
+
+<h3>Главное: национальности пишутся не как по-испански</h3>
+<p>Почти все ошибки в национальностях — испанское написание: <span class="bad">Portugues</span> (<i>portugués</i>), <span class="bad">Japonese</span> (<i>japonés</i>), <span class="bad">franch</span> (<i>francés</i>), <span class="bad">Inglish</span> (<i>inglés</i>), <span class="bad">Itanian</span>. Правильно: <span class="good">Portuguese</span>, <span class="good">Japanese</span>, <span class="good">French</span>, <span class="good">English</span>, <span class="good">Italian</span>.</p>
+<ul>
+  <li>После <i>in</i> и <i>from</i> — <b>страна</b>: <span class="bad">I live in Portugues</span> → <span class="good">I live in Portugal</span>. <i>Portuguese</i> — национальность и язык.</li>
+  <li>США — всегда <b>the USA</b>: <span class="bad">from USA</span> → <span class="good">from the USA</span>.</li>
+  <li>Национальность не меняется во множественном числе: <span class="bad">Are they Japaneses?</span> → <span class="good">Are they Japanese?</span></li>
+  <li>С заглавной буквы: <span class="bad">russian</span> → <span class="good">Russian</span>. И <i>I</i> — всегда большая: <span class="bad">i live</span> → <span class="good">I live</span>.</li>
+  <li><span class="w">Are you Spanish?</span> — «Вы испанка?» (национальность). Ответ: <i>No, I'm not. I'm Russian.</i> А «Вы говорите по-испански?» — <span class="w">Do you speak Spanish?</span> — <i>Yes, a little.</i></li>
+</ul>
+
+<h3>Краткий ответ: местоимение поворачивается</h3>
+<p>Спросили «ты?» — отвечаю «я», спросили «я?» — отвечают «ты»:</p>
+<ul>
+  <li><span class="bad">Are you at home? — Yes, you are.</span> → <span class="good">Yes, I am.</span></li>
+  <li><span class="bad">Am I right? — Yes, I am.</span> → <span class="good">Yes, you are.</span></li>
+  <li><span class="bad">Yes, i'm.</span> → <span class="good">Yes, I am.</span> В ответе «да» краткой формы не бывает.</li>
+  <li><span class="bad">Yes, hi is.</span> → <span class="good">Yes, he is.</span> Это четвёртый раз <i>hi</i> вместо <i>he</i>, зато в переводе (задание 9) — восемь раз верно.</li>
+</ul>
+
+<h3>Порядок слов в вопросе</h3>
+<ul>
+  <li><span class="bad">Where are from your friends?</span> → <span class="good">Where are your friends from?</span> <i>from</i> — в самом конце.</li>
+  <li><span class="bad">Today is sunny?</span> → <span class="good">Is it hot today?</span> По-русски вопрос можно задать интонацией, по-английски <i>is</i> встаёт вперёд. К ответу <i>Yes, I am. I'm very tired.</i> вопрос был <span class="good">Are you tired?</span></li>
+  <li><span class="bad">Где мой телефон? — Where is your phone?</span> → <span class="good">Where is my phone?</span> «мой» — <i>my</i>. Это тема блока 3.</li>
+</ul>
+
+<h3>to be в своих фразах — в обе стороны</h3>
+<ul>
+  <li>Лишний <i>am</i> перед глаголом: <span class="bad">I'm very miss her.</span> → <span class="good">I miss her very much.</span> <span class="w">miss</span> — «скучать», это глагол, как <i>live</i>. <i>very much</i> — в конце.</li>
+  <li>Пропущенный <i>are</i>, где глагола нет: <span class="bad">My friends from Germany.</span> → <span class="good">My friends are from Germany.</span> По-русски «друзья из Германии» без глагола — значит, по-английски нужен <i>are</i>.</li>
+  <li><span class="bad">She live</span> → <span class="good">She lives</span>: с <i>he / she</i> у глагола окончание <b>-s</b>. Это тема урока 09, пока запомните: <span class="w">she lives</span>, <span class="w">he works</span>, <span class="w">she speaks</span>.</li>
+</ul>
+
+<h3>oo: коротко или долго</h3>
+<p><span class="bad">foot, wood, wool — [uː]</span> → <span class="good">[ʊ]</span> краткое «у». Короткое <i>oo</i> — в словах <span class="w">good</span>, <span class="w">foot</span>, <span class="w">wood</span>, <span class="w">wool</span>, <span class="w">book</span>, <span class="w">look</span>. Долгое [uː] — <span class="w">moon</span>, <span class="w">zoo</span>, <span class="w">food</span>, <span class="w">school</span>. Короткие слова лучше запомнить на слух.</p>
+<p>Очень хорошо: <i>I live in Madrid</i> без <i>am</i>, <i>I'm thirty years old</i> (<i>years</i> впервые без ошибки), <i>His name is Pablo</i>, <i>He is sixteen</i> — без <i>him</i>. Ошибки урока 02 в переводе исправлены.</p>
+<p>Все вопросы урока 03 с вашими ответами: <a href="../../errors/03/">разбор ошибок урока 03</a>.</p>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<!-- ================= БЛОК 1. A / AN, МНОЖЕСТВЕННОЕ ЧИСЛО ================= -->
+<section class="block" id="b1">
+<h2>Блок 1. a / an и множественное число: вещи вокруг <small>новая тема · задания 1–3</small></h2>
+<p>В русском артиклей нет, в испанском — <i>un / una</i>. В английском перед <b>одной</b> вещью, которую называют впервые, ставят <b>a</b> или <b>an</b> («один, какой-то»).</p>
+<div class="tablewrap">
+<table>
+  <tr><th>a — перед согласным звуком</th><th>an — перед гласным звуком</th></tr>
+  <tr><td><span class="w">a pen</span> ручка, <span class="w">a cup</span> чашка, <span class="w">a book</span> книга</td><td><span class="w">an apple</span> яблоко, <span class="w">an ice cream</span> мороженое</td></tr>
+  <tr><td><span class="w">a big apple</span> — большое яблоко (b — согласный)</td><td><span class="w">an old house</span> — старый дом (o — гласный)</td></tr>
+</table>
+</div>
+<p>Важен <b>первый звук следующего слова</b>, а не самого предмета: <i>an apple</i>, но <i>a big apple</i>. Гласные звуки — это обычно буквы <b>a, e, i, o, u</b> в начале слова.</p>
+<p><b>Профессия</b> — тоже с <i>a / an</i>: <span class="w">I'm a doctor.</span> Я врач. <span class="w">She's an artist.</span> Она художница. А <b>национальность</b> — без артикля: <span class="w">He's Italian.</span> Во множественном числе <i>a / an</i> не ставят: <span class="w">They're teachers.</span></p>
+<p class="muted">Слова: <span class="w">teacher</span> учитель, <span class="w">doctor</span> врач, <span class="w">student</span> студент, <span class="w">engineer</span> [ˌendʒɪˈnɪə] инженер, <span class="w">actor</span> [ˈæktə] актёр, <span class="w">artist</span> художник.</p>
+
+<h3>Вещи вокруг</h3>
+<p><span class="w">bag</span> сумка, <span class="w">key</span> [kiː] ключ, <span class="w">phone</span> телефон, <span class="w">watch</span> [wɒtʃ] наручные часы, <span class="w">umbrella</span> [ʌmˈbrelə] зонт, <span class="w">wallet</span> [ˈwɒlɪt] кошелёк, <span class="w">chair</span> стул, <span class="w">table</span> стол, <span class="w">glass</span> стакан, <span class="w">knife</span> [naɪf] нож (k не читается), <span class="w">egg</span> яйцо, <span class="w">orange</span> [ˈɒrɪndʒ] апельсин. <span class="w">glasses</span> очки — всегда во множественном, как по-русски: <i>my glasses</i>.</p>
+
+<h3>Множественное число</h3>
+<div class="tablewrap">
+<table>
+  <tr><th>Правило</th><th>Примеры</th></tr>
+  <tr><td>обычно <b>+ s</b></td><td><span class="w">a pen — pens</span>, <span class="w">a bag — bags</span>, <span class="w">a day — days</span></td></tr>
+  <tr><td>после <b>s, sh, ch, x</b> — <b>+ es</b> [ɪz]</td><td><span class="w">a box — boxes</span>, <span class="w">a dress — dresses</span>, <span class="w">a dish — dishes</span></td></tr>
+  <tr><td>согласная + <b>y</b> → <b>ies</b> (а гласная + y — просто + s)</td><td><span class="w">a baby — babies</span>, <span class="w">a country — countries</span>; <span class="w">a boy — boys</span></td></tr>
+  <tr><td><b>f / fe</b> → <b>ves</b></td><td><span class="w">a wife — wives</span>, <span class="w">a shelf — shelves</span> (полка)</td></tr>
+  <tr><td>особые формы — запомнить</td><td><span class="w">a man — men</span> мужчина, <span class="w">a woman — women</span> [ˈwɪmɪn] женщина, <span class="w">a child — children</span> ребёнок — дети, <span class="w">a person — people</span> человек — люди, <span class="w">a foot — feet</span>, <span class="w">a tooth — teeth</span></td></tr>
+</table>
+</div>
+<p class="muted"><i>woman</i> [ˈwʊmən] — «вумэн», <i>women</i> [ˈwɪmɪn] — «вимин»: пишется разница в одной букве, а слышна в первом слоге.</p>
+
+<section class="task" data-task="1" data-title="a или an">
+  <h3>Задание 1. a или an?</h3>
+  <div class="sample">Образец: <i>___ apple</i> → <b>an</b></div>
+  <div id="t1"></div>
+</section>
+
+<section class="task" data-task="2" data-title="Множественное число">
+  <h3>Задание 2. Напишите множественное число</h3>
+  <p class="muted">Только слово, без <i>two</i>. Сначала попробуйте не смотреть в таблицу.</p>
+  <div class="sample">Образец: <i>a box → two ___</i> → <b>boxes</b></div>
+  <div id="t2"></div>
+</section>
+
+<section class="task" data-task="3" data-title="a, an или ничего">
+  <h3>Задание 3. a, an — или ничего не нужно?</h3>
+  <div class="sample">Образец: <i>She's ___ artist.</i> → <b>an</b>; <i>She's ___ French.</i> → <b>— (ничего)</b></div>
+  <div id="t3"></div>
+</section>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<!-- ================= БЛОК 2. THIS / THAT ================= -->
+<section class="block" id="b2">
+<h2>Блок 2. this / that / these / those <small>новая тема · задания 4–6</small></h2>
+<div class="tablewrap">
+<table>
+  <tr><th></th><th>рядом (здесь)</th><th>далеко (там)</th></tr>
+  <tr><td class="l">одно</td><td><span class="w">this</span> [ðɪs] этот, это</td><td><span class="w">that</span> [ðæt] тот, то</td></tr>
+  <tr><td class="l">много</td><td><span class="w">these</span> [ðiːz] эти</td><td><span class="w">those</span> [ðəʊz] те</td></tr>
+</table>
+</div>
+<ul>
+  <li><span class="w">This is my key.</span> Это мой ключ (у меня в руке). <span class="w">That is my car.</span> Вон та — моя машина.</li>
+  <li><span class="w">These are my books.</span> Это мои книги. <span class="w">Those are my shoes.</span> Вон те — мои туфли.</li>
+  <li>После <i>this / that</i> — <b>is</b>, после <i>these / those</i> — <b>are</b>. <i>That is</i> = <span class="w">that's</span>; у <i>this</i> и <i>these</i> краткой формы нет.</li>
+  <li>Вопрос: <span class="w">What's this? — It's a cup.</span> Что это? — Это чашка. <span class="w">What are those? — They're shelves.</span> В ответе — <i>it</i> (одно) или <i>they</i> (много).</li>
+  <li>Так же знакомят: <span class="w">This is Lisa.</span> Это Лиза. <span class="w">These are my parents.</span> Это мои родители.</li>
+</ul>
+<div class="box nb"><b>Звук:</b> <i>this</i> — коротко [ɪ], <i>these</i> — долго [iː], как <i>ee</i> в <i>see</i>. Нажмите и сравните: <span class="w">this</span> — <span class="w">these</span>. <i>th</i> здесь звонкий [ð]: кончик языка между зубами.</div>
+
+<section class="task" data-task="4" data-title="this, that, these или those">
+  <h3>Задание 4. this, that, these или those?</h3>
+  <p class="muted">В скобках — где вещи или люди.</p>
+  <div class="sample">Образец: <i>___ is my cup.</i> (рядом, в руке) → <b>This</b></div>
+  <div id="t4"></div>
+</section>
+
+<section class="task" data-task="5" data-title="Одно или много">
+  <h3>Задание 5. Перепишите во множественном числе</h3>
+  <div class="sample">Образец: <i>This is a pen.</i> → <b>These are pens.</b></div>
+  <div id="t5"></div>
+</section>
+
+<section class="task" data-task="6" data-title="this, that: перевод на английский">
+  <h3>Задание 6. Переведите на английский</h3>
+  <div class="sample">Образец: <i>Это мои книги.</i> → <b>These are my books.</b></div>
+  <div id="t6"></div>
+</section>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<!-- ================= БЛОК 3. MY, YOUR, ANNA'S, СЕМЬЯ ================= -->
+<section class="block" id="b3">
+<h2>Блок 3. my, your, his, her… и Anna's: семья <small>новая тема · задания 7–10</small></h2>
+<div class="tablewrap">
+<table>
+  <tr><th>кто</th><th>чей</th><th>пример</th></tr>
+  <tr><td>I</td><td><span class="w">my</span> [maɪ] мой</td><td><span class="w">my phone</span></td></tr>
+  <tr><td>you</td><td><span class="w">your</span> [jɔː] твой, ваш</td><td><span class="w">your bag</span></td></tr>
+  <tr><td>he</td><td><span class="w">his</span> [hɪz] его</td><td><span class="w">his sister</span> — сестра Марко</td></tr>
+  <tr><td>she</td><td><span class="w">her</span> [hɜː] её</td><td><span class="w">her brother</span> — брат Лизы</td></tr>
+  <tr><td>it</td><td><span class="w">its</span> [ɪts] его, её (о вещи, животном)</td><td><span class="w">its name</span> — кличка кошки</td></tr>
+  <tr><td>we</td><td><span class="w">our</span> [ˈaʊə] наш</td><td><span class="w">our flat</span> — наша квартира</td></tr>
+  <tr><td>they</td><td><span class="w">their</span> [ðeə] их</td><td><span class="w">their car</span></td></tr>
+</table>
+</div>
+<div class="box nb">
+  <b>Осторожно, испанский:</b> <i>su</i> по-испански — и «его», и «её», и «их», и «ваш». В английском это четыре разных слова: <i>his</i> (у него), <i>her</i> (у неё), <i>their</i> (у них), <i>your</i> (у вас). Выбор — по тому, <b>чья</b> вещь: <i>Lisa and <b>her</b> husband</i> (муж Лизы), <i>Marco and <b>his</b> wife</i> (жена Марко).
+  <ul>
+    <li><i>its</i> (чей) без апострофа, <i>it's</i> = <i>it is</i>.</li>
+    <li><i>their</i> [ðeə] звучит как <i>there</i> (там), пишется иначе.</li>
+  </ul>
+</div>
+
+<h3>Anna's brother — брат Анны</h3>
+<p>«Чей» с именем или словом: <b>кто + 's + что</b>. Порядок обратный русскому: сначала владелец.</p>
+<ul>
+  <li><span class="w">Lisa's phone</span> — телефон Лизы; <span class="w">Pablo's house</span> — дом Пабло;</li>
+  <li><span class="w">my mum's name</span> — имя моей мамы; <span class="w">Kate's husband</span> — муж Кати.</li>
+  <li class="muted">Не <i>the phone of Lisa</i>: так о людях не говорят. С <i>-s</i> на конце (родители) — только апостроф: <i>my parents' house</i>.</li>
+</ul>
+
+<h3>Семья</h3>
+<div class="tablewrap">
+<table>
+  <tr><th>Мужчины</th><th>Женщины</th><th>Вместе</th></tr>
+  <tr><td><span class="w">father</span> [ˈfɑːðə] отец, <span class="w">dad</span> папа</td><td><span class="w">mother</span> [ˈmʌðə] мать, <span class="w">mum</span> мама</td><td><span class="w">parents</span> [ˈpeərənts] родители</td></tr>
+  <tr><td><span class="w">son</span> [sʌn] сын</td><td><span class="w">daughter</span> [ˈdɔːtə] дочь (gh не читается)</td><td><span class="w">children</span> дети</td></tr>
+  <tr><td><span class="w">brother</span> брат</td><td><span class="w">sister</span> сестра</td><td></td></tr>
+  <tr><td><span class="w">husband</span> [ˈhʌzbənd] муж</td><td><span class="w">wife</span> [waɪf] жена</td><td></td></tr>
+  <tr><td><span class="w">grandfather</span> дедушка</td><td><span class="w">grandmother</span> бабушка</td><td><span class="w">grandparents</span> бабушка и дедушка</td></tr>
+  <tr><td><span class="w">uncle</span> [ˈʌŋkl] дядя</td><td><span class="w">aunt</span> [ɑːnt] тётя</td><td><span class="w">cousin</span> [ˈkʌzn] двоюродный брат, сестра</td></tr>
+</table>
+</div>
+<p><span class="w">This is my family.</span> Это моя семья. <span class="w">Is your sister married?</span> Твоя сестра замужем? <span class="w">How old is your son?</span> Сколько лет твоему сыну?</p>
+
+<section class="task" data-task="7" data-title="my, your, his, her, its, our, their">
+  <h3>Задание 7. Выберите my, your, his, her, its, our или their</h3>
+  <div class="sample">Образец: <i>Pablo is from Mexico. ___ sister is in Madrid.</i> → <b>His</b></div>
+  <div id="t7"></div>
+</section>
+
+<section class="task" data-task="8" data-title="Чей: Anna's">
+  <h3>Задание 8. Скажите по-английски, чьё это</h3>
+  <div class="sample">Образец: <i>сумка Лизы</i> → <b>Lisa's bag</b></div>
+  <div id="t8"></div>
+</section>
+
+<section class="task" data-task="9" data-title="Семья">
+  <h3>Задание 9. Кто кому кто?</h3>
+  <div class="box"><span class="w">Anna and Tom are married. Their children are Lucas and Mia. Rosa is Anna's mother. Paul is Anna's brother.</span>
+  <p class="muted">Анна и Том женаты. Их дети — Лукас и Мия. Роза — мама Анны. Пол — брат Анны.</p></div>
+  <div class="sample">Образец: <i>Lucas is Tom's ___.</i> → <b>son</b></div>
+  <div id="t9"></div>
+</section>
+
+<section class="task" data-task="10" data-title="Семья: перевод на английский">
+  <h3>Задание 10. Переведите на английский</h3>
+  <p class="muted">Числа пишите словами.</p>
+  <div class="sample">Образец: <i>Его сестра — врач.</i> → <b>His sister is a doctor.</b></div>
+  <div id="t10"></div>
+</section>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<!-- ================= БЛОК 4. ПОВТОРЕНИЕ ================= -->
+<section class="block" id="b4">
+<h2>Блок 4. Повторение: национальности, краткие ответы, to be, oo <small>повторение · задания 11–15</small></h2>
+<p>Здесь почти всё — свои фразы: в уроке 03 ошибки были именно в них, а в заданиях с выбором — почти 100 %.</p>
+<div class="tablewrap">
+<table>
+  <tr><th>Страна (in, from)</th><th>Национальность и язык</th></tr>
+  <tr><td>Portugal, Japan, China</td><td>Portug<b>uese</b>, Japan<b>ese</b>, Chin<b>ese</b> — на конце <b>-ese</b> [iːz]</td></tr>
+  <tr><td>Italy, Russia, Germany</td><td>Ital<b>ian</b>, Russ<b>ian</b>, Germ<b>an</b></td></tr>
+  <tr><td>England, Spain, France</td><td><b>E</b>nglish, Span<b>ish</b>, Fr<b>e</b>nch</td></tr>
+  <tr><td><b>the</b> USA, <b>the</b> UK</td><td>American, British</td></tr>
+</table>
+</div>
+<p class="muted">Напоминание: am / is / are — там, где по-русски нет глагола («мама дома», «я из России»). Если глагол есть («живу», «скучаю», «говорю»), am / is / are не нужен. Вопрос: <i>is / are</i> — вперёд, <i>from</i> — в конец.</p>
+
+<section class="task" data-task="11" data-title="Национальности: перевод на английский">
+  <h3>Задание 11. Переведите на английский</h3>
+  <div class="sample">Образец: <i>Я не испанка, я русская.</i> → <b>I'm not Spanish, I'm Russian.</b></div>
+  <div id="t11"></div>
+</section>
+
+<section class="task" data-task="12" data-title="Краткий ответ">
+  <h3>Задание 12. Ответьте коротко</h3>
+  <p class="muted">(+) — ответ «да», (−) — ответ «нет». Не забудьте повернуть местоимение.</p>
+  <div class="sample">Образец: <i>Are you hungry?</i> (+) → <b>Yes, I am.</b></div>
+  <div id="t12"></div>
+</section>
+
+<section class="task" data-task="13" data-title="to be и вопросы: перевод на английский">
+  <h3>Задание 13. Переведите на английский</h3>
+  <div class="sample">Образец: <i>Откуда твоя мама?</i> → <b>Where is your mum from?</b></div>
+  <div id="t13"></div>
+</section>
+
+<section class="task" data-task="14" data-title="oo: какой звук">
+  <h3>Задание 14. oo: коротко или долго?</h3>
+  <p class="muted">Нажмите на слово, чтобы его послушать.</p>
+  <div class="sample">Образец: <i>bedroom</i> (спальня) → <b>[uː] долгое «у»</b></div>
+  <div id="t14"></div>
+</section>
+
+<section class="task" data-task="15" data-title="О семье">
+  <h3>Задание 15. Расскажите о своей семье</h3>
+  <p>Напишите 5–6 предложений: кто есть кто, как зовут, откуда, сколько лет, где живут. Нужно: одно предложение с <i>his</i> или <i>her</i>, одно — с <i>'s</i> (<i>my sister's…</i>), одно — с <i>isn't</i> или <i>aren't</i>, одно — с <i>live</i>, <i>speak</i> или <i>miss</i>.</p>
+  <div class="sample">Образец: <i>This is my family. My dad's name is Ivan, he's sixty. My mum is a teacher. My brother isn't married. His dog is very big. My parents live in Kazan. I miss my parents.</i></div>
+  <label class="item"><span class="q">Ваш текст:</span><textarea data-q="1" data-label="О семье" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></label>
+</section>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<section class="block" id="b9">
+<section class="task" data-task="16" data-title="Вопросы и заметки">
+  <h3>Вопросы и заметки (необязательно)</h3>
+  <label class="item"><span class="q">Что осталось непонятным? Урок был лёгким, нормальным или трудным? Сколько примерно заняло времени?</span><textarea data-q="1" data-label="Вопросы"></textarea></label>
+</section>
+</section>
+
+<h2 id="send">Отправка ответов</h2>
+<p>Нажмите кнопку — в буфер обмена скопируется текст с номером урока, датой, временем на странице и ответами из всех блоков. Вставьте его в сообщение и отправьте.</p>
+<button id="copyBtn" type="button">Скопировать ответы</button>
+<div id="copyMsg" role="status"></div>
+<textarea id="copyOut" readonly></textarea>
+<p class="muted" style="margin-top:24px">Ответы сохраняются в этом браузере автоматически <span class="saved" id="savedMark"></span>. <button class="secondary" id="resetBtn" type="button">Очистить ответы</button></p>
+
+</main>
+<script>
+(function () {
+  'use strict';
+  var LESSON = '04';
+  var TITLE = 'a / an, множественное число, this / that, my / your, семья';
+  var KEY = 'english-course:lesson-' + LESSON;
+
+  // ---------- генерация однотипных заданий ----------
+  function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function selectRow(n, labelHtml, label, opts) {
+    var o = '<option value="">— выберите —</option>' + opts.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('');
+    return '<label class="item"><span class="q">' + n + ') ' + labelHtml + '</span><select data-q="' + n + '" data-label="' + esc(label) + '">' + o + '</select></label>';
+  }
+  function inputRow(n, labelHtml, label, wide) {
+    return '<label class="item' + (wide ? '' : ' row') + '"><span class="q">' + n + ') ' + labelHtml + '</span><input type="text" data-q="' + n + '" data-label="' + esc(label) + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>';
+  }
+  // items: [labelHtml, label] или строка (тогда labelHtml = <span class="en">строка</span>)
+  function norm(it) { return typeof it === 'string' ? ['<span class="en">' + esc(it) + '</span>', it] : it; }
+  function fillInputs(id, items, wide, start) {
+    var box = document.getElementById(id);
+    items.forEach(function (it, i) { it = norm(it); box.appendChild(el(inputRow((start || 0) + i + 1, it[0], it[1], wide))); });
+  }
+  function fillSelects(id, items, opts, start) {
+    var box = document.getElementById(id);
+    items.forEach(function (it, i) { it = norm(it); box.appendChild(el(selectRow((start || 0) + i + 1, it[0], it[1], opts))); });
+  }
+  // английское слово + русский перевод: ['museum', 'музей'] → «museum (музей)»
+  function gl(p) { return ['<span class="en">' + esc(p[0]) + '</span> <span class="muted">(' + esc(p[1]) + ')</span>', p[0] + ' (' + p[1] + ')']; }
+  // английская фраза + русская подсказка в скобках
+  function hint(p) { return ['<span class="en">' + esc(p[0]) + '</span> <span class="muted">(' + esc(p[1]) + ')</span>', p[0] + ' (' + p[1] + ')']; }
+  // русская подпись без курсива
+  function ru(s) { return [esc(s), s.replace(/ — /g, ' – ')]; } // « — » в метке ломает разбор ответов
+
+  // у каждого пункта свои варианты: [фраза, [варианты]]
+  function fillChoice(id, items, start) {
+    var box = document.getElementById(id);
+    items.forEach(function (it, i) { var p = norm(it[0]); box.appendChild(el(selectRow((start || 0) + i + 1, p[0], p[1], it[1]))); });
+  }
+
+  // Блок 1. a / an, множественное число
+  fillSelects('t1', [
+    ['___ umbrella', 'зонт'],
+    ['___ bag', 'сумка'],
+    ['___ egg', 'яйцо'],
+    ['___ key', 'ключ'],
+    ['___ orange', 'апельсин'],
+    ['___ old phone', 'старый телефон'],
+    ['___ Italian friend', 'друг-итальянец'],
+    ['___ new watch', 'новые часы']
+  ].map(hint), ['a', 'an']);
+  fillInputs('t2', [
+    'a watch → two ___',
+    'a glass → two ___',
+    'a family → two ___',
+    'a key → two ___',
+    'a knife → two ___',
+    'a woman → two ___',
+    'a child → two ___',
+    'a phone → two ___'
+  ]);
+  fillSelects('t3', [
+    'She\'s ___ teacher.',
+    'I\'m ___ Russian.',
+    'My brother is ___ engineer.',
+    'They\'re ___ students.',
+    'Is he ___ actor?',
+    'Is your wife ___ Spanish?'
+  ], ['a', 'an', '— (ничего)']);
+
+  // Блок 2. this / that / these / those
+  fillSelects('t4', [
+    ['___ is my bag.', 'рядом, в руке'],
+    ['___ are my children.', 'рядом, со мной'],
+    ['Look! ___ is our house.', 'далеко, вон там'],
+    ['___ are my parents.', 'далеко, на той стороне улицы'],
+    ['Is ___ your phone?', 'рядом, на столе перед вами'],
+    ['Are ___ your keys?', 'далеко, вон там на полке']
+  ].map(hint), ['this', 'that', 'these', 'those']);
+  fillInputs('t5', [
+    'This is an apple.',
+    'That dress is new.',
+    'This man is my friend.',
+    'Is that your bus?',
+    'This person is Japanese.'
+  ], true);
+  fillInputs('t6', [
+    'Что это? Это ключ.',
+    'Это мои очки? (очки: glasses)',
+    'Тот мужчина — мой брат.',
+    'Эти дети — итальянцы.',
+    'Это Анна, она из Португалии.'
+  ].map(ru), true);
+
+  // Блок 3. my, your… Anna's, семья
+  fillSelects('t7', [
+    'I live with ___ parents.',
+    'Tom is married. ___ wife is French.',
+    'Anna is at home with ___ son.',
+    'We\'re from Kazan. ___ flat is small.',
+    'Lisa and Pablo are married. ___ children are at school.',
+    'Hi, Kate! How are ___ parents?',
+    'This is our cat. ___ name is Leo.',
+    'My sister and ___ husband live in Rome.'
+  ], ['my', 'your', 'his', 'her', 'its', 'our', 'their']);
+  fillInputs('t8', [
+    'брат Марии',
+    'машина Тома',
+    'имя моей сестры',
+    'дети Марко',
+    'жена моего брата'
+  ].map(ru), true);
+  fillInputs('t9', [
+    'Tom is Anna\'s ___.',
+    'Anna is Tom\'s ___.',
+    'Mia is Anna\'s ___.',
+    'Lucas is Mia\'s ___.',
+    'Rosa is Lucas\'s ___.',
+    'Paul is Mia\'s ___.'
+  ], true);
+  fillInputs('t10', [
+    'Моя мама — учительница.',
+    'Его жена — японка.',
+    'Как зовут твоего брата?',
+    'Наши дети в школе. (в школе: at school)',
+    'Её сыну пять лет.'
+  ].map(ru), true);
+
+  // Блок 4. Повторение
+  fillInputs('t11', [
+    'Мы живём в Португалии, но мы не португальцы.',
+    'Ты говоришь по-французски? Немного.',
+    'Те женщины из Японии? Они японки?',
+    'Мои родители не из США.',
+    'Он англичанин? Нет, он итальянец.'
+  ].map(ru), true);
+  fillInputs('t12', [
+    'Are you tired? (−)',
+    'Am I late? (+)',
+    'Is your husband at home? (+)',
+    'Are you and your sister Russian? (+)',
+    'Are these your glasses? (−)',
+    'Is this your daughter? (+)'
+  ], true);
+  fillInputs('t13', [
+    'Я скучаю по Мадриду. (скучать: miss)',
+    'Мои родители в Испании.',
+    'Откуда эти студенты?',
+    'Твой телефон новый?',
+    'Я говорю по-испански с мужем.',
+    'Мой муж не дома, он на работе.'
+  ].map(ru), true);
+  // слово озвучивается по нажатию (класс w) + перевод
+  function say(p) { return ['<span class="w">' + esc(p[0]) + '</span> <span class="muted">(' + esc(p[1]) + ')</span>', p[0] + ' (' + p[1] + ')']; }
+  fillSelects('t14', [
+    ['goodbye', 'до свидания'],
+    ['cool', 'прохладный'],
+    ['football', 'футбол'],
+    ['pool', 'бассейн'],
+    ['bookshop', 'книжный магазин'],
+    ['afternoon', 'день, после полудня']
+  ].map(say), ['[uː] долгое «у»', '[ʊ] краткое «у»']);
+  // ---------- хранение ----------
+  var state;
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+  state.answers = state.answers || {};
+  state.seconds = state.seconds || 0;
+  var storageOk = true;
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); storageOk = true; } catch (e) { storageOk = false; }
+  }
+  function fieldId(f) { return f.closest('[data-task]').getAttribute('data-task') + '.' + f.getAttribute('data-q'); }
+  var fields = Array.prototype.slice.call(document.querySelectorAll('[data-task] [data-q]'));
+  fields.forEach(function (f) {
+    var id = fieldId(f);
+    if (state.answers[id] != null) f.value = state.answers[id];
+    var h = function () {
+      state.answers[id] = f.value; save();
+      var m = document.getElementById('savedMark'); m.textContent = storageOk ? '✓ сохранено' : '⚠ не удалось сохранить (приватный режим?)';
+    };
+    f.addEventListener('input', h); f.addEventListener('change', h);
+  });
+
+  // ---------- таймер (только когда вкладка видима) ----------
+  var timeVal = document.getElementById('timeVal');
+  function fmt(s) {
+    s = Math.floor(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+    return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (ss < 10 ? '0' : '') + ss;
+  }
+  function fmtLong(s) {
+    s = Math.floor(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+    return (h ? h + ' ч ' : '') + m + ' мин ' + ss + ' с';
+  }
+  var last = Date.now();
+  function tick() {
+    var now = Date.now();
+    if (document.visibilityState === 'visible') {
+      var d = (now - last) / 1000;
+      if (d > 0 && d < 5) { state.seconds += d; save(); } // большие разрывы (сон устройства) не считаем
+    }
+    last = now;
+    timeVal.textContent = fmt(state.seconds);
+  }
+  document.addEventListener('visibilitychange', function () { last = Date.now(); if (document.visibilityState !== 'visible') save(); });
+  window.addEventListener('pagehide', save);
+  timeVal.textContent = fmt(state.seconds);
+  setInterval(tick, 1000);
+
+  // ---------- копирование ответов ----------
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function buildText() {
+    var d = new Date();
+    var lines = [
+      'Урок ' + LESSON + '. ' + TITLE,
+      'Дата: ' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes()),
+      'Время на странице: ' + fmtLong(state.seconds)
+    ];
+    Array.prototype.forEach.call(document.querySelectorAll('[data-task]'), function (sec) {
+      lines.push('');
+      lines.push('Задание ' + sec.getAttribute('data-task') + '. ' + sec.getAttribute('data-title'));
+      Array.prototype.forEach.call(sec.querySelectorAll('[data-q]'), function (f) {
+        var v = (f.value || '').trim();
+        lines.push(sec.getAttribute('data-task') + '.' + f.getAttribute('data-q') + ') ' + f.getAttribute('data-label') + ' — ' + (v ? v.replace(/\s*\n\s*/g, ' / ') : '(нет ответа)'));
+      });
+    });
+    return lines.join('\n');
+  }
+  var out = document.getElementById('copyOut'), msg = document.getElementById('copyMsg');
+  function fallback(text) {
+    out.style.display = 'block'; out.value = text;
+    out.focus(); out.select(); try { out.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (ok) { msg.className = 'ok'; msg.textContent = 'Скопировано ✓ Вставьте текст в сообщение.'; }
+    else { msg.className = ''; msg.textContent = 'Автоматически скопировать не получилось. Текст ниже выделен — скопируйте его вручную (долгое нажатие → «Копировать»).'; }
+  }
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    tick();
+    var text = buildText();
+    out.value = text;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        out.style.display = 'block';
+        msg.className = 'ok'; msg.textContent = 'Скопировано ✓ Вставьте текст в сообщение. Ниже — что именно скопировано.';
+      }, function () { fallback(text); });
+    } else { fallback(text); }
+  });
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    if (!confirm('Удалить все ответы этого урока? Время на странице сохранится.')) return;
+    state.answers = {}; save();
+    fields.forEach(function (f) { f.value = ''; });
+  });
+
+  // ---------- озвучка (Web Speech API, если есть) ----------
+  var synth = window.speechSynthesis;
+  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+    var n = document.getElementById('ttsNote'); if (n) n.style.display = 'none';
+    Array.prototype.forEach.call(document.querySelectorAll('.w'), function (w) { w.className = 'en'; });
+    return;
+  }
+  var voice = null;
+  function pickVoice() {
+    var vs = synth.getVoices() || [];
+    voice = vs.filter(function (v) { return /^en[-_]GB/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en[-_]US/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en/i.test(v.lang); })[0] || null;
+  }
+  pickVoice();
+  if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice); else synth.onvoiceschanged = pickVoice;
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('.w') : null;
+    if (!t) return;
+    e.preventDefault();
+    var u = new SpeechSynthesisUtterance(t.textContent.replace(/[—\/]/g, ', '));
+    u.lang = voice ? voice.lang.replace('_', '-') : 'en-GB'; u.rate = 0.8; if (voice) u.voice = voice;
+    synth.cancel(); synth.speak(u);
+  });
+})();
+</script>
+</body>
+</html>
