@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Тема: по системной настройке, кнопка ◐ запоминает выбор (общий ключ для всего сайта). */
+(function () {
+  var d = document.documentElement, K = 'english-course:theme', mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null, mem = null;
+  function saved() { if (mem) return mem; try { return localStorage.getItem(K); } catch (e) { return null; } }
+  function apply() { var t = saved(); d.classList.toggle('dark', t ? t === 'dark' : !!(mq && mq.matches)); }
+  apply();
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply); }
+  window.englishTheme = { toggle: function () { mem = d.classList.contains('dark') ? 'light' : 'dark'; try { localStorage.setItem(K, mem); } catch (e) {} apply(); } };
+})();
+</script>
+<title>Разбор ошибок: урок 03</title>
+<style>
+  :root { --fg:#1d1d1f; --bg:#fff; --muted:#6b6b70; --line:#dedee3; --card:#fafafa; --accent:#b3261e;
+          --g-bg:#e4f5e8; --g-bd:#2e9e50; --y-bg:#fff6d6; --y-bd:#d9a400; --r-bg:#fde7e5; --r-bd:#d33a2f; --i-bg:#f0f0f3; --i-bd:#9a9aa3; }
+  html { color-scheme: light; }
+  html.dark { color-scheme: dark; --fg:#e6e6ea; --bg:#121214; --muted:#a0a0a8; --line:#34343b; --card:#1b1b1f; --accent:#ee6b62;
+          --g-bg:#16301e; --g-bd:#3fae63; --y-bg:#363012; --y-bd:#d9b11e; --r-bg:#3a1c1a; --r-bd:#e5584d; --i-bg:#222226; --i-bd:#6c6c75; }
+  body { margin:0; font:17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color:var(--fg); background:var(--bg); }
+  #bar { position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center; padding:8px 14px; background:var(--bg); border-bottom:1px solid var(--line); font-size:15px; }
+  #bar a { color:inherit; }
+  #themeBtn { font:inherit; font-size:15px; line-height:1; padding:4px 9px; margin-left:10px; background:transparent; color:var(--fg); border:1px solid var(--line); border-radius:8px; cursor:pointer; }
+  main { max-width:760px; margin:0 auto; padding:12px 14px 60px; }
+  h1 { font-size:1.4em; margin:10px 0 4px; }
+  h2 { font-size:1.12em; margin:26px 0 8px; display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+  .score { font-size:.85em; font-weight:400; color:var(--muted); white-space:nowrap; }
+  .muted { color:var(--muted); font-size:.92em; }
+  .sum { border:1px solid var(--line); background:var(--card); border-radius:12px; padding:12px 14px; margin:12px 0; }
+  .big { font-size:1.7em; font-weight:700; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .chip { padding:2px 10px; border-radius:999px; border:1px solid; font-size:.9em; }
+  .chip.g { background:var(--g-bg); border-color:var(--g-bd); } .chip.y { background:var(--y-bg); border-color:var(--y-bd); } .chip.r { background:var(--r-bg); border-color:var(--r-bd); }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0; }
+  .filters button { font:inherit; font-size:15px; padding:5px 12px; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--fg); cursor:pointer; }
+  .filters button.on { background:var(--fg); color:var(--bg); }
+  .row { display:flex; gap:10px; border-left:6px solid; border-radius:8px; padding:8px 10px; margin:7px 0; }
+  .row.g { background:var(--g-bg); border-color:var(--g-bd); } .row.y { background:var(--y-bg); border-color:var(--y-bd); }
+  .row.r { background:var(--r-bg); border-color:var(--r-bd); } .row.i { background:var(--i-bg); border-color:var(--i-bd); }
+  .n { flex:none; width:2.6em; font-weight:700; color:var(--muted); font-size:.9em; padding-top:2px; }
+  .body { flex:1; min-width:0; overflow-wrap:anywhere; }
+  .q { color:var(--muted); font-size:.92em; }
+  .a, .fix { margin-top:2px; }
+  .lbl { font-size:.8em; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); margin-right:4px; }
+  .mark { font-weight:700; margin-right:4px; }
+  .g .mark { color:var(--g-bd); } .y .mark { color:var(--y-bd); } .r .mark { color:var(--r-bd); }
+  .fix b { font-weight:600; }
+  .note { margin-top:3px; font-size:.9em; color:var(--muted); }
+  .none { font-style:italic; color:var(--muted); }
+  body.f-err .row.g, body.f-err .row.i { display:none; }
+  body.f-red .row.g, body.f-red .row.y, body.f-red .row.i { display:none; }
+  .foot { margin-top:30px; font-size:.85em; color:var(--muted); }
+</style>
+</head>
+<body>
+<div id="bar"><span><a href="../../">← все уроки</a></span><span><a href="../../lessons/03/">страница урока</a><button id="themeBtn" type="button" onclick="englishTheme.toggle()" aria-label="Светлая или тёмная тема">◐</button></span></div>
+<main>
+  <h1>Разбор ошибок: урок 03</h1>
+  <div class="muted">Вопросы с to be, страны и национальности. Пройден 29.12.2026, 18:47, время на странице: 45 мин 54 с.</div>
+  <div class="sum">
+    <div class="big">Верно 74 из 96 — 77 %</div>
+    <div class="chips"><span class="chip g">✓ верно: 69</span><span class="chip y">≈ почти верно: 5</span><span class="chip r">✗ неверно: 22</span></div>
+    <div class="muted" style="margin-top:8px">Итог — по разбору урока: мелочи вне предмета задания (опечатка в слове, которое не проверялось, заглавная буква, пунктуация, вид апострофа) процент не снижают, поэтому такие пункты жёлтые и засчитаны. Красные — ошибки.</div>
+    <div class="filters" role="group" aria-label="Фильтр"><button type="button" class="on" data-f="">Все пункты</button><button type="button" data-f="f-err">Только ошибки и неточности</button><button type="button" data-f="f-red">Только неверные</button></div>
+  </div>
+<section class="task"><h2><span>Задание 1. Сделайте вопрос</span><span class="score">верно 8 из 8</span></h2><div class="row g" data-s="g"><div class="n">1.1</div><div class="body"><div class="q">You are ready.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Are you ready?</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.2</div><div class="body"><div class="q">She is from Italy.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Is she from Italy?</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.3</div><div class="body"><div class="q">They are from France.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Are they from France?</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.4</div><div class="body"><div class="q">It is cold today.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Is it cold today?</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.5</div><div class="body"><div class="q">Tom is married.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Is Tom married?</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.6</div><div class="body"><div class="q">We are late.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Are we late?</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.7</div><div class="body"><div class="q">Your sister is in London.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Is your sister in London?</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.8</div><div class="body"><div class="q">Anna and Lisa are at work.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Are Anna and Lisa at work?</div></div></div></section>
+<section class="task"><h2><span>Задание 2. Краткий ответ</span><span class="score">верно 7 из 10</span></h2><div class="row r" data-s="r"><div class="n">2.1</div><div class="body"><div class="q">Are you at home? (+)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>Yes, you are.</div><div class="fix"><span class="lbl">Верно</span><b>Yes, I am.</b></div><div class="note">спрашивают «ты?» (you) — отвечаю «я»: Yes, I am</div></div></div>
+<div class="row y" data-s="y"><div class="n">2.2</div><div class="body"><div class="q">Is Anna from Germany? (−)</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>No, She isn't.</div><div class="fix"><span class="lbl">Верно</span><b>No, she isn't.</b></div><div class="note">верно; she в середине предложения — с маленькой буквы</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.3</div><div class="body"><div class="q">Are they at work? (+)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Yes, they are.</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.4</div><div class="body"><div class="q">Is London big? (−)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>No, it isn't.</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.5</div><div class="body"><div class="q">Is your name Kate? (+)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Yes, it is.</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.6</div><div class="body"><div class="q">Are you from Spain? (−)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>No, I'm not.</div></div></div>
+<div class="row r" data-s="r"><div class="n">2.7</div><div class="body"><div class="q">Is Pablo Mexican? (+)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>Yes, hi is.</div><div class="fix"><span class="lbl">Верно</span><b>Yes, he is.</b></div><div class="note">он — he [hiː]; hi [haɪ] — привет (уже четвёртый раз)</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.8</div><div class="body"><div class="q">Are your friends here? (−)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>No, they aren't.</div></div></div>
+<div class="row r" data-s="r"><div class="n">2.9</div><div class="body"><div class="q">Am I right? (+)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>Yes, I am.</div><div class="fix"><span class="lbl">Верно</span><b>Yes, you are.</b></div><div class="note">спрашивают «я?» (Am I…?) — отвечают «ты»: Yes, you are</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.10</div><div class="body"><div class="q">Is your sister married? (−)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>No, she isn't.</div></div></div></section>
+<section class="task"><h2><span>Задание 3. Порядок слов в вопросе</span><span class="score">верно 6 из 6</span></h2><div class="row y" data-s="y"><div class="n">3.1</div><div class="body"><div class="q">from / is / where / he</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>Whete is he from?</div><div class="fix"><span class="lbl">Верно</span><b>Where is he from?</b></div><div class="note">порядок слов верный; опечатка Whete → Where</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.2</div><div class="body"><div class="q">name / her / what's</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>What's her name?</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.3</div><div class="body"><div class="q">old / is / how / Tom</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>How old is Tom?</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.4</div><div class="body"><div class="q">at / Lisa / is / work</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Is Lisa at work?</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.5</div><div class="body"><div class="q">sister / where / your / is</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Where is your sister?</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.6</div><div class="body"><div class="q">they / are / Italian</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Are they Italian?</div></div></div></section>
+<section class="task"><h2><span>Задание 4. Вопросы: перевод на английский</span><span class="score">верно 6 из 8</span></h2><div class="row g" data-s="g"><div class="n">4.1</div><div class="body"><div class="q">Ты сегодня занята?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Are you busy today?</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.2</div><div class="body"><div class="q">Анна дома?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Is Anna at home?</div></div></div>
+<div class="row r" data-s="r"><div class="n">4.3</div><div class="body"><div class="q">Откуда твои друзья?</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>Where are from your friends?</div><div class="fix"><span class="lbl">Верно</span><b>Where are your friends from?</b></div><div class="note">from в вопросе «откуда» — в самом конце: where + are + your friends + from</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.4</div><div class="body"><div class="q">Сколько лет твоему брату?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>How old is your brother?</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.5</div><div class="body"><div class="q">Он женат? Нет, не женат.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Is he married? No, he isn't.</div></div></div>
+<div class="row r" data-s="r"><div class="n">4.6</div><div class="body"><div class="q">Где мой телефон?</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>Where is your phone?</div><div class="fix"><span class="lbl">Верно</span><b>Where is my phone?</b></div><div class="note">«мой» — my, «твой» — your; вопрос построен верно</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.7</div><div class="body"><div class="q">Вы из Мексики?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Are you from Mexico?</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.8</div><div class="body"><div class="q">Твои родители в Москве? (родители: parents)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Are your parents in Moscow?</div></div></div></section>
+<section class="task"><h2><span>Задание 5. Национальность или язык</span><span class="score">верно 7 из 10</span></h2><div class="row r" data-s="r"><div class="n">5.1</div><div class="body"><div class="q">Marco is from Italy. He's ___.</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>Itanian</div><div class="fix"><span class="lbl">Верно</span><b>Italian</b></div><div class="note">Italy → Ital-ian; опечатка в самом слове — ошибка</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.2</div><div class="body"><div class="q">Tom is from England. He's ___.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>English</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.3</div><div class="body"><div class="q">Pierre is from France. He speaks ___.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>French</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.4</div><div class="body"><div class="q">Ana and Pedro are from Mexico. They're ___.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Mexican</div></div></div>
+<div class="row r" data-s="r"><div class="n">5.5</div><div class="body"><div class="q">In Brazil people speak ___.</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>Portugues</div><div class="fix"><span class="lbl">Верно</span><b>Portuguese</b></div><div class="note">на конце -ese, как Chinese, Japanese (portugués — по-испански)</div></div></div>
+<div class="row r" data-s="r"><div class="n">5.6</div><div class="body"><div class="q">Yuki is from Japan. She's ___.</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>Japonese</div><div class="fix"><span class="lbl">Верно</span><b>Japanese</b></div><div class="note">Japan → Japan-ese, без o (japonés — по-испански)</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.7</div><div class="body"><div class="q">Hans is from Germany. He's ___.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>German</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.8</div><div class="body"><div class="q">Li is from China. He speaks ___.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Chinese</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.9</div><div class="body"><div class="q">We're from the USA. We're ___.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>American</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.10</div><div class="body"><div class="q">Lucas is from Brazil. He's ___.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Brazilian</div></div></div></section>
+<section class="task"><h2><span>Задание 6. Страна или национальность</span><span class="score">верно 8 из 8</span></h2><div class="row g" data-s="g"><div class="n">6.1</div><div class="body"><div class="q">I'm from ___.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Russia</div></div></div>
+<div class="row g" data-s="g"><div class="n">6.2</div><div class="body"><div class="q">Is she ___?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Japanese</div></div></div>
+<div class="row g" data-s="g"><div class="n">6.3</div><div class="body"><div class="q">They aren't from ___.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>France</div></div></div>
+<div class="row g" data-s="g"><div class="n">6.4</div><div class="body"><div class="q">Are you ___?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>German</div></div></div>
+<div class="row g" data-s="g"><div class="n">6.5</div><div class="body"><div class="q">We speak ___ at home.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Russian</div></div></div>
+<div class="row g" data-s="g"><div class="n">6.6</div><div class="body"><div class="q">My friend is ___.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Chinese</div></div></div>
+<div class="row g" data-s="g"><div class="n">6.7</div><div class="body"><div class="q">Is he from ___?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>the USA</div></div></div>
+<div class="row g" data-s="g"><div class="n">6.8</div><div class="body"><div class="q">Do you speak ___?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>English</div></div></div></section>
+<section class="task"><h2><span>Задание 7. Перевод на английский</span><span class="score">верно 1 из 6</span></h2><div class="row r" data-s="r"><div class="n">7.1</div><div class="body"><div class="q">Я русская, но я живу в Португалии.</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>I'm russian, but i live in Portugues.</div><div class="fix"><span class="lbl">Верно</span><b>I'm Russian, but I live in Portugal.</b></div><div class="note">после in — страна Portugal; Portuguese — национальность и язык. Russian и I — всегда с заглавной</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.2</div><div class="body"><div class="q">Он не итальянец, он испанец.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>He isn't Italian, he is Spanish.</div></div></div>
+<div class="row r" data-s="r"><div class="n">7.3</div><div class="body"><div class="q">Вы говорите по-французски?</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>Do you speak franch?</div><div class="fix"><span class="lbl">Верно</span><b>Do you speak French?</b></div><div class="note">конструкция верная; French (francés — по-испански), с заглавной</div></div></div>
+<div class="row r" data-s="r"><div class="n">7.4</div><div class="body"><div class="q">Мы не из США, мы из Мексики.</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>We are not from USA, we are from Mexico.</div><div class="fix"><span class="lbl">Верно</span><b>We aren't from the USA, we're from Mexico.</b></div><div class="note">США — всегда the USA; остальное верно</div></div></div>
+<div class="row r" data-s="r"><div class="n">7.5</div><div class="body"><div class="q">Они японцы?</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>Are they Japaneses?</div><div class="fix"><span class="lbl">Верно</span><b>Are they Japanese?</b></div><div class="note">национальность на -ese во множественном числе не меняется: they're Japanese</div></div></div>
+<div class="row r" data-s="r"><div class="n">7.6</div><div class="body"><div class="q">Мои друзья из Германии, они немцы.</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>My friends from Germany, they are Germans.</div><div class="fix"><span class="lbl">Верно</span><b>My friends are from Germany, they're German.</b></div><div class="note">в русском глагола нет («друзья из Германии») — значит нужен are; Germans допустимо, но обычно They're German</div></div></div></section>
+<section class="task"><h2><span>Задание 8. am, is, are или ничего</span><span class="score">верно 10 из 10</span></h2><div class="row g" data-s="g"><div class="n">8.1</div><div class="body"><div class="q">I ___ from Moscow.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>am</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.2</div><div class="body"><div class="q">I ___ live in London.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>— (ничего)</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.3</div><div class="body"><div class="q">We ___ speak Spanish at home.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>— (ничего)</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.4</div><div class="body"><div class="q">She ___ Italian.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>is</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.5</div><div class="body"><div class="q">They ___ work in Madrid.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>— (ничего)</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.6</div><div class="body"><div class="q">My friends ___ in Paris now.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>are</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.7</div><div class="body"><div class="q">You ___ speak English very well.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>— (ничего)</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.8</div><div class="body"><div class="q">Tom ___ twenty.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>is</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.9</div><div class="body"><div class="q">We ___ not tired.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>are</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.10</div><div class="body"><div class="q">I ___ busy today.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>am</div></div></div></section>
+<section class="task"><h2><span>Задание 9. Перевод: он, она, возраст</span><span class="score">верно 7 из 8</span></h2><div class="row g" data-s="g"><div class="n">9.1</div><div class="body"><div class="q">Ему шестнадцать лет.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>He is sixteen.</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.2</div><div class="body"><div class="q">Он мой друг, он из Лондона.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>He is my friend, he is from London.</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.3</div><div class="body"><div class="q">Привет! Он дома?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Hello! Is he at home?</div></div></div>
+<div class="row y" data-s="y"><div class="n">9.4</div><div class="body"><div class="q">Ему не четырнадцать, ему девятнадцать.</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>He is not forteen, he is nineteen.</div><div class="fix"><span class="lbl">Верно</span><b>He isn't fourteen, he's nineteen.</b></div><div class="note">he is и возраст верно; опечатка forteen → fourteen (four + teen)</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.5</div><div class="body"><div class="q">Ей восемнадцать, она из Германии.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>She is eighteen, she is from Germany.</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.6</div><div class="body"><div class="q">Его брат в Испании.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>His brother is in Spain.</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.7</div><div class="body"><div class="q">Его зовут Пабло, он мексиканец.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>His name is Pablo, he is Mexican.</div></div></div>
+<div class="row r" data-s="r"><div class="n">9.8</div><div class="body"><div class="q">Он не англичанин, он американец.</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>He is not Inglish, he is American.</div><div class="fix"><span class="lbl">Верно</span><b>He isn't English, he's American.</b></div><div class="note">English — через E, как England (inglés — по-испански)</div></div></div></section>
+<section class="task"><h2><span>Задание 10. oo, ea, ee: какой звук</span><span class="score">верно 5 из 8</span></h2><div class="row r" data-s="r"><div class="n">10.1</div><div class="body"><div class="q">foot (ступня)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>[uː] долгое «у»</div><div class="fix"><span class="lbl">Верно</span><b>[ʊ] краткое «у»</b></div><div class="note">коротко: good, foot, wood, wool, book, look — запоминают на слух</div></div></div>
+<div class="row g" data-s="g"><div class="n">10.2</div><div class="body"><div class="q">moon (луна)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[uː] долгое «у»</div></div></div>
+<div class="row g" data-s="g"><div class="n">10.3</div><div class="body"><div class="q">clean (чистый)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[iː] долгое «и»</div></div></div>
+<div class="row r" data-s="r"><div class="n">10.4</div><div class="body"><div class="q">wood (дерево, древесина)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>[uː] долгое «у»</div><div class="fix"><span class="lbl">Верно</span><b>[ʊ] краткое «у»</b></div><div class="note">коротко: good, foot, wood, wool, book, look — запоминают на слух</div></div></div>
+<div class="row g" data-s="g"><div class="n">10.5</div><div class="body"><div class="q">zoo (зоопарк)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[uː] долгое «у»</div></div></div>
+<div class="row g" data-s="g"><div class="n">10.6</div><div class="body"><div class="q">beach (пляж)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[iː] долгое «и»</div></div></div>
+<div class="row r" data-s="r"><div class="n">10.7</div><div class="body"><div class="q">wool (шерсть)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>[uː] долгое «у»</div><div class="fix"><span class="lbl">Верно</span><b>[ʊ] краткое «у»</b></div><div class="note">коротко: good, foot, wood, wool, book, look — запоминают на слух</div></div></div>
+<div class="row g" data-s="g"><div class="n">10.8</div><div class="body"><div class="q">teeth (зубы)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[iː] долгое «и»</div></div></div></section>
+<section class="task"><h2><span>Задание 11. Ответьте о себе</span><span class="score">верно 5 из 7</span></h2><div class="row g" data-s="g"><div class="n">11.1</div><div class="body"><div class="q">What's your name?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>My name is Kate.</div></div></div>
+<div class="row g" data-s="g"><div class="n">11.2</div><div class="body"><div class="q">Where are you from?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>I'm from Russia.</div></div></div>
+<div class="row r" data-s="r"><div class="n">11.3</div><div class="body"><div class="q">Are you Spanish?</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>Yes, a little.</div><div class="fix"><span class="lbl">Верно</span><b>No, I'm not. I'm Russian.</b></div><div class="note">Are you Spanish? — «Вы испанка?» (национальность). «Вы говорите по-испански?» — Do you speak Spanish? — Yes, a little</div></div></div>
+<div class="row g" data-s="g"><div class="n">11.4</div><div class="body"><div class="q">Where do you live?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>I live in Madrid.</div></div></div>
+<div class="row g" data-s="g"><div class="n">11.5</div><div class="body"><div class="q">How old are you?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>I'm thirty years old.</div></div></div>
+<div class="row r" data-s="r"><div class="n">11.6</div><div class="body"><div class="q">Are you at home now?</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>Yes, i'm.</div><div class="fix"><span class="lbl">Верно</span><b>Yes, I am.</b></div><div class="note">в ответе «да» краткой формы нет: Yes, I'm нельзя; I — с заглавной</div></div></div>
+<div class="row y" data-s="y"><div class="n">11.7</div><div class="body"><div class="q">Do you speak English?</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>No, but I learn English.</div><div class="fix"><span class="lbl">Верно</span><b>A little. I'm learning English.</b></div><div class="note">засчитано; естественнее «немного, я учу английский» (I'm learning — будет позже)</div></div></div></section>
+<section class="task"><h2><span>Задание 12. Вопрос к ответу</span><span class="score">верно 4 из 6</span></h2><div class="row g" data-s="g"><div class="n">12.1</div><div class="body"><div class="q">Ответ: She's from Brazil.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Where is she from?</div></div></div>
+<div class="row g" data-s="g"><div class="n">12.2</div><div class="body"><div class="q">Ответ: No, she isn't. She's at work.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>Is she at home?</div></div></div>
+<div class="row g" data-s="g"><div class="n">12.3</div><div class="body"><div class="q">Ответ: He's twelve.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>How old is he?</div></div></div>
+<div class="row r" data-s="r"><div class="n">12.4</div><div class="body"><div class="q">Ответ: Yes, I am. I'm very tired.</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>Are you at work?</div><div class="fix"><span class="lbl">Верно</span><b>Are you tired?</b></div><div class="note">вторая фраза ответа (I'm very tired) подсказывает, о чём спросили</div></div></div>
+<div class="row y" data-s="y"><div class="n">12.5</div><div class="body"><div class="q">Ответ: No, they aren't. They're German.</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>Are they russians?</div><div class="fix"><span class="lbl">Верно</span><b>Are they Russian?</b></div><div class="note">вопрос верный; национальность — с заглавной, обычно без -s</div></div></div>
+<div class="row r" data-s="r"><div class="n">12.6</div><div class="body"><div class="q">Ответ: Yes, it is. It's very hot today.</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>Today is sunny?</div><div class="fix"><span class="lbl">Верно</span><b>Is it hot today?</b></div><div class="note">в вопросе is встаёт вперёд; ответ it is подсказывает подлежащее it, а very hot — слово hot</div></div></div></section>
+<section class="task"><h2><span>Задание 13. О друге</span><span class="score">верно 0 из 1</span></h2><div class="row r" data-s="r"><div class="n">13.1</div><div class="body"><div class="q">О друге</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>This is Aksinia, she is my sister. She is from Russia too. She is twenty three. She is very beautiful. She live in Millerovo city with our parents now. I'm very miss her.</div><div class="fix"><span class="lbl">Верно</span><b>This is Aksinia, she's my sister. She's from Russia too. She's twenty-three. She's very beautiful. She isn't in Spain, she's in Russia. She lives in Millerovo with our parents now. I miss her very much.</b></div><div class="note">I'm very miss her → I miss her very much (am не ставится перед глаголом miss, very much — в конце); She live → She lives (с she у глагола -s, урок 09); не было фразы с isn't. Хорошо: This is…, she is my sister, She is from Russia too — to be на месте</div></div></div></section>
+<section class="task"><h2><span>Задание 14. Вопросы и заметки</span></h2><div class="row i" data-s="i"><div class="n">14.1</div><div class="body"><div class="q">Вопросы</div><div class="a"><span class="mark">•</span><span class="lbl">Ответ</span><span class="none">нет ответа</span></div></div></div></section>
+  <p class="foot">Ответы — ровно как присланы; «Верно» — правильный вариант для жёлтых и красных пунктов.</p>
+</main>
+<script>
+  Array.prototype.forEach.call(document.querySelectorAll('.filters button'), function (b) {
+    b.addEventListener('click', function () {
+      document.body.className = b.getAttribute('data-f');
+      Array.prototype.forEach.call(document.querySelectorAll('.filters button'), function (x) { x.classList.toggle('on', x === b); });
+    });
+  });
+</script>
+</body>
+</html>
